@@ -1,0 +1,10 @@
+# Adapted from affaan-m/ECC at 4adeee6732a12d1540f49a4d50a38ce8c97f9a53.
+developer_instructions = "Follow project AGENTS.md guidelines. Use available MCP servers when they can help."
+
+[features]
+multi_agent_v2 = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 6
+max_depth = 1

@@ -1,0 +1,252 @@
+<div id="hapticlang-preview" class="viz-dotted-background">
+  <main class="hl-device" aria-label="HapticLang app preview">
+    <header class="hl-header">
+      <span class="hl-brand"><span class="hl-mark" aria-hidden="true"><b></b><b></b><b></b></span>HapticLang</span>
+      <button type="button" class="hl-minor" data-action="calibrate">Calibrate</button>
+    </header>
+    <div class="hl-page"></div>
+    <p class="hl-sr-only" role="status"></p>
+  </main>
+</div>
+
+<style>
+  #hapticlang-preview {
+    --hl-bg: light-dark(#f7f8f2, #101310);
+    --hl-panel: light-dark(#ecefe5, #191e19);
+    --hl-text: light-dark(#161c12, #f2f5ec);
+    --hl-muted: light-dark(#4c5646, #a9b3a3);
+    --hl-line: light-dark(#c5cec0, #363f34);
+    --hl-accent: light-dark(#36530d, #cbf770);
+    --hl-accent-ink: light-dark(#fff, #171e0b);
+    --hl-accent-wash: light-dark(#e1ebcb, #26351e);
+    --hl-signal: light-dark(#597f24, #cbf770);
+    display: grid;
+    place-items: center;
+    padding: 18px 12px;
+  }
+  #hapticlang-preview, #hapticlang-preview * { box-sizing: border-box; }
+  #hapticlang-preview .hl-device {
+    width: min(100%, 368px);
+    border: 1px solid var(--hl-line);
+    border-radius: 26px;
+    padding: 19px 19px 21px;
+    background: var(--hl-bg);
+    color: var(--hl-text);
+    font: 15px/1.45 system-ui, sans-serif;
+  }
+  #hapticlang-preview .hl-header,
+  #hapticlang-preview .hl-brand,
+  #hapticlang-preview .hl-options,
+  #hapticlang-preview .hl-summary {
+    display: flex;
+    align-items: center;
+  }
+  #hapticlang-preview .hl-header { justify-content: space-between; gap: 8px; margin-bottom: 22px; }
+  #hapticlang-preview .hl-brand { gap: 9px; font-weight: 700; letter-spacing: -.025em; }
+  #hapticlang-preview .hl-mark { display: inline-flex; gap: 3px; align-items: center; height: 20px; }
+  #hapticlang-preview .hl-mark b { width: 3px; height: 9px; background: var(--hl-signal); border-radius: 2px; }
+  #hapticlang-preview .hl-mark b:nth-child(2) { height: 16px; }
+  #hapticlang-preview .hl-page { display: grid; gap: 13px; }
+  #hapticlang-preview h2 { margin: 0; font-size: clamp(24px, 5vw, 32px); line-height: 1.12; letter-spacing: -.045em; font-weight: 700; }
+  #hapticlang-preview p { margin: 0; }
+  #hapticlang-preview .hl-note { color: var(--hl-muted); font-size: 13px; }
+  #hapticlang-preview .hl-kicker { color: var(--hl-muted); font-size: 12px; letter-spacing: .045em; font-variant-numeric: tabular-nums; }
+  #hapticlang-preview fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+  #hapticlang-preview legend { padding: 0; margin-bottom: 4px; font-size: 13px; font-weight: 650; }
+  #hapticlang-preview .hl-options { gap: 8px; }
+  #hapticlang-preview button {
+    min-height: 44px;
+    border: 1px solid var(--hl-line);
+    border-radius: 10px;
+    padding: 7px 9px;
+    color: var(--hl-text);
+    background: var(--hl-panel);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  #hapticlang-preview button[disabled] { opacity: .55; }
+  #hapticlang-preview .hl-options button { flex: 1; }
+  #hapticlang-preview button[aria-pressed="true"] { color: var(--hl-accent); border-color: var(--hl-accent); background: var(--hl-accent-wash); }
+  #hapticlang-preview .hl-primary { background: var(--hl-accent); color: var(--hl-accent-ink); border-color: var(--hl-accent); }
+  #hapticlang-preview .hl-minor { color: var(--hl-muted); background: transparent; border-color: transparent; }
+  #hapticlang-preview .hl-actions { display: grid; gap: 6px; }
+  #hapticlang-preview .hl-wave {
+    background: var(--hl-panel);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--hl-muted);
+    font-size: 12px;
+  }
+  #hapticlang-preview .hl-trace { height: 25px; display: flex; align-items: center; }
+  #hapticlang-preview .hl-segment { height: 4px; }
+  #hapticlang-preview .hl-on { height: 10px; border-radius: 2px; background: var(--hl-signal); }
+  #hapticlang-preview .hl-off { background: var(--hl-line); }
+  #hapticlang-preview .hl-trace.hl-playing .hl-on { animation: hl-pulse 240ms ease var(--hl-delay) both; }
+  @keyframes hl-pulse { from { opacity: .28; } 60% { opacity: 1; } to { opacity: .78; } }
+  @media (prefers-reduced-motion: reduce) { #hapticlang-preview .hl-trace.hl-playing .hl-on { animation: none; } }
+  #hapticlang-preview .hl-summary { justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--hl-line); margin: 0; }
+  #hapticlang-preview .hl-summary dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #hapticlang-preview .hl-score { color: var(--hl-accent); font-size: 37px; line-height: 1.1; letter-spacing: -.04em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #hapticlang-preview .hl-breakdown { margin: 0; }
+  #hapticlang-preview .hl-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 360px) { #hapticlang-preview .hl-device { border-radius: 20px; padding-inline: 14px; } }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('hapticlang-preview');
+  const page = root.querySelector('.hl-page');
+  const calibrate = root.querySelector('[data-action="calibrate"]');
+  const status = root.querySelector('[role="status"]');
+  const directions = ['Left', 'Right'];
+  const timings = ['Soon', 'Now'];
+  const state = {
+    view: 'learn', direction: 'Left', timing: 'Now', pace: 'Standard',
+    trials: [], answers: [], selected: {}, played: false, busy: false,
+  };
+  let nextPlayback;
+
+  function segments(direction, timing) {
+    const durations = direction === 'Left' ? [120, 120, 300] : [300, 120, 120];
+    durations.push(380, 120);
+    if (timing === 'Now') durations.push(120, 120);
+    return durations.map(value => Math.round(value * (state.pace === 'Spaced' ? 1.35 : 1)));
+  }
+
+  function trace(direction, timing, playing = false) {
+    let offset = 0;
+    const marks = segments(direction, timing).map((duration, index) => {
+      const mark = `<span class="hl-segment hl-${index % 2 ? 'off' : 'on'}" style="width:${duration / 20}%;--hl-delay:${offset}ms"></span>`;
+      offset += duration;
+      return mark;
+    });
+    return `<div class="hl-trace${playing ? ' hl-playing' : ''}" aria-hidden="true">${marks.join('')}</div>`;
+  }
+
+  function choices(label, field, values, selected, disabled = false) {
+    return `<fieldset><legend>${label}</legend><div class="hl-options">${values.map(value =>
+      `<button type="button" data-field="${field}" data-value="${value}" aria-pressed="${selected === value}"${disabled ? ' disabled' : ''}>${value}</button>`
+    ).join('')}</div></fieldset>`;
+  }
+
+  function button(label, action, css = '', disabled = false) {
+    return `<button type="button" data-action="${action}" class="${css}"${disabled ? ' disabled' : ''}>${label}</button>`;
+  }
+
+  function render() {
+    calibrate.hidden = state.view !== 'learn';
+    if (state.view === 'calibrate') {
+      page.innerHTML = `<h2>Calibrate</h2><p class="hl-note">Choose the pace that’s easier to distinguish.</p>
+        ${choices('Pulse pace', 'pace', ['Standard', 'Spaced'], state.pace)}
+        ${button('Play sample', 'play', '', state.busy)}<div class="hl-wave"><span>Left now</span>${trace('Left', 'Now', state.busy)}</div>
+        ${button('Done', 'learn', 'hl-primary')}`;
+    } else if (state.view === 'test') {
+      const trial = state.trials[state.answers.length];
+      page.innerHTML = `<p class="hl-kicker">Cue ${state.answers.length + 1} / ${state.trials.length}</p><h2>Decode the cue</h2>
+        <p class="hl-note">Visual practice · On a phone, you’d feel this rhythm.</p>
+        <div class="hl-wave"><span>Pulse sequence</span>${state.played ? trace(trial.direction, trial.timing, state.busy) : '<div class="hl-trace" aria-hidden="true"></div>'}</div>
+        ${button(state.busy ? 'Playing…' : state.played ? 'Cue played' : 'Play visual cue', 'play', '', state.played)}
+        ${choices('Direction', 'direction', directions, state.selected.direction, !state.played || state.busy)}
+        ${choices('Timing', 'timing', timings, state.selected.timing, !state.played || state.busy)}
+        ${button('Submit answer', 'submit', 'hl-primary', !state.played || state.busy || !state.selected.direction || !state.selected.timing)}`;
+    } else if (state.view === 'results') {
+      const correctDirection = state.answers.filter(item => item.direction).length;
+      const correctTiming = state.answers.filter(item => item.timing).length;
+      const exact = state.answers.filter(item => item.direction && item.timing).length;
+      const total = state.answers.length;
+      page.innerHTML = `<p class="hl-kicker">Visual practice results</p><h2>Recognition results</h2>
+        <p><span class="hl-score">${exact} / ${total}</span><br><span class="hl-note">Complete cues correct</span></p>
+        <dl class="hl-breakdown"><div class="hl-summary"><dt>Direction</dt><dd>${correctDirection} / ${total}</dd></div>
+        <div class="hl-summary"><dt>Timing</dt><dd>${correctTiming} / ${total}</dd></div></dl>
+        ${button('Try another round', 'start', 'hl-primary')}${button('Back to Learn', 'learn', 'hl-minor')}`;
+    } else {
+      page.innerHTML = `<h2>Learn the signals</h2><p class="hl-note">Combine a direction with a timing cue.</p>
+        ${choices('Direction', 'direction', directions, state.direction)}
+        ${choices('Timing', 'timing', timings, state.timing)}
+        <div class="hl-wave"><span>${state.direction} ${state.timing.toLowerCase()}</span>${trace(state.direction, state.timing, state.busy)}</div>
+        <div class="hl-actions">${button('Play visual cue', 'play', '', state.busy)}${button('Start recognition test', 'start', 'hl-primary')}</div>`;
+    }
+  }
+
+  function clearPlayback() {
+    clearTimeout(nextPlayback);
+    state.busy = false;
+  }
+
+  function play() {
+    let message = { direction: state.direction, timing: state.timing };
+    if (state.view === 'calibrate') message = { direction: 'Left', timing: 'Now' };
+    if (state.view === 'test') message = state.trials[state.answers.length];
+    state.busy = true;
+    state.played = true;
+    status.textContent = 'Visual cue playing.';
+    nextPlayback = setTimeout(() => {
+      state.busy = false;
+      renderPreservingFocus();
+      if (state.view === 'test' && document.activeElement === document.body) {
+        page.querySelector('[data-field="direction"]').focus();
+      }
+      status.textContent = 'Visual cue complete.';
+    }, segments(message.direction, message.timing).reduce((sum, duration) => sum + duration, 0));
+  }
+
+  function startTest() {
+    const set = directions.flatMap(direction => timings.map(timing => ({ direction, timing })));
+    state.trials = [...set, ...set];
+    for (let index = state.trials.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [state.trials[index], state.trials[other]] = [state.trials[other], state.trials[index]];
+    }
+    state.answers = [];
+    state.selected = {};
+    state.played = false;
+    state.view = 'test';
+  }
+
+  function renderPreservingFocus(previous = document.activeElement) {
+    const data = { ...previous?.dataset };
+    render();
+    const replacement = data.field
+      ? page.querySelector(`[data-field="${data.field}"][data-value="${data.value}"]`)
+      : data.action && root.querySelector(`[data-action="${data.action}"]`);
+    if (replacement && !replacement.disabled) replacement.focus();
+  }
+
+  root.addEventListener('click', event => {
+    const selected = event.target.closest('button');
+    if (!selected) return;
+    const { action, field, value } = selected.dataset;
+    if (field) {
+      if (state.view === 'test') state.selected[field] = value;
+      else {
+        clearPlayback();
+        state[field] = value;
+      }
+      renderPreservingFocus(selected);
+      return;
+    }
+    if (action === 'play') {
+      play();
+      renderPreservingFocus(selected);
+      return;
+    }
+    clearPlayback();
+    if (action === 'start') startTest();
+    if (action === 'learn' || action === 'calibrate') state.view = action;
+    if (action === 'submit') {
+      const expected = state.trials[state.answers.length];
+      state.answers.push({ direction: expected.direction === state.selected.direction, timing: expected.timing === state.selected.timing });
+      state.selected = {};
+      state.played = false;
+      if (state.answers.length === state.trials.length) state.view = 'results';
+    }
+    render();
+    const heading = page.querySelector('h2');
+    status.textContent = state.view === 'test' ? `Cue ${state.answers.length + 1} of ${state.trials.length}.` : heading.textContent;
+    page.querySelector('button:not(:disabled)')?.focus();
+  });
+
+  render();
+})();
+</script>

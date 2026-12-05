@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone test scores · HapticLang</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;color:#192217;background:#fafbf8;margin:4vh auto;padding:0 20px;max-width:740px}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:21px}textarea{box-sizing:border-box;width:100%;min-height:125px;padding:12px;font:14px monospace;border:1px solid #697264;border-radius:8px}button{font:inherit;padding:11px 20px;border:0;border-radius:8px;background:#34560f;color:white;cursor:pointer}button+button{color:#24311c;background:transparent}strong{font-weight:650}section{border-top:1px solid #bfc9b9;margin-top:22px}small{color:#475440}p{overflow-wrap:anywhere}output{display:block;margin-top:18px;white-space:pre-line;font-variant-numeric:tabular-nums}label{display:block;margin-bottom:6px}
+</style>
+<main><small>HapticLang</small><h1>Phone test scores</h1>
+<p>Open History on your phone. In the menu, choose <strong>Copy results (CSV)</strong>. Paste the full export below. Each export includes earlier rounds, so replace the previous paste when you test again.</p>
+<label for="raw">Results from the app</label><textarea id="raw" spellcheck="false" autocorrect="off" placeholder="block_id,started_at_utc,mode,…"></textarea>
+<button id="calculate">Calculate scores</button><button id="clear">Clear</button>
+<output id="scores" aria-live="polite"></output>
+<section><h2>How to read your score</h2><p>You get one point when you identify both parts of a cue. Six correct out of eight gives 75%. Direction and timing scores show which part needs practice.</p>
+<p>For a demo, record the phone model and number of people separately. One person can complete several rounds. Report every complete round in the condition you chose before testing.</p>
+<small>This page works offline. It reads the app’s original CSV in this window and sends nothing over the network.</small></section></main>
+<script>
+function calculate(text){
+ const [header,...rows]=text.trim().split(/\r?\n/).filter(x=>x.trim());
+ const fields=(header||'').split(',');
+ if(!'block_id started_at_utc mode output pace carrying completion trial status played_direction played_urgency answer_direction answer_urgency both_correct'.split(' ').every(k=>fields.includes(k)))throw Error('Paste the complete export, including its header.');
+ const blocks=new Map(), seen=new Set();
+ for(const row of rows){
+  const cells=row.split(',');
+  if(cells.length!==fields.length)throw Error('A row is incomplete. Copy the original export again.');
+  const r=Object.fromEntries(fields.map((k,i)=>[k,cells[i]]));
+  const id=r.block_id+'|'+r.started_at_utc;
+  if(!r.block_id||!r.trial||seen.has(id+'|'+r.trial))throw Error('Missing or repeated trial. Paste one fresh export.');
+  seen.add(id+'|'+r.trial);
+  if(!blocks.has(id))blocks.set(id,[]);
+  blocks.get(id).push(r);
+ }
+ let practice=0,partial=0,skipped=0;
+ const total={n:0,d:0,t:0,b:0},detail=[];
+ const fmt=(x,n)=>x+'/'+n+' ('+Number((100*x/n).toFixed(1))+'%)';
+ const report=s=>'Both correct   '+fmt(s.b,s.n)+'\nDirection   '+fmt(s.d,s.n)+'\nTiming   '+fmt(s.t,s.n);
+ for(const group of blocks.values()){
+  const r=group[0];
+  if(r.mode==='screenPractice'){practice++;continue}
+  if(r.mode!=='vibration')throw Error('Unknown test mode.');
+  if(r.completion!=='complete'){partial++;continue}
+  const answers=group.filter(x=>x.status==='answered');
+  if(answers.length!==8)throw Error('A complete round needs eight scored answers. Copy the full export again.');
+  skipped+=group.length-answers.length;
+  const s={n:8,d:0,t:0,b:0};
+  for(const x of answers){
+   if(![x.played_direction,x.answer_direction].every(v=>['left','right'].includes(v))||![x.played_urgency,x.answer_urgency].every(v=>['soon','now'].includes(v)))throw Error('Invalid cue or answer.');
+   const d=x.played_direction===x.answer_direction,t=x.played_urgency===x.answer_urgency;
+   if(String(d&&t)!==x.both_correct)throw Error('The recorded score disagrees with the answers. Check the export.');
+   s.d+=Number(d);s.t+=Number(t);s.b+=Number(d&&t);
+  }
+  for(const k of Object.keys(s))total[k]+=s[k];
+  detail.push(new Date(r.started_at_utc).toLocaleString()+' · '+[r.carrying,r.pace,r.output].join(' · ')+'\n'+report(s));
+ }
+ return [total.n?'All complete vibration rounds ('+detail.length+')\n'+report(total):'No complete vibration rounds yet.',
+ 'Excluded '+practice+' on-screen rounds, '+partial+' unfinished vibration rounds and '+skipped+' unscored trials in completed rounds.',...detail].join('\n\n');
+}
+const raw=document.querySelector('#raw'),scores=document.querySelector('#scores');
+document.querySelector('#calculate').onclick=()=>{try{scores.textContent=calculate(raw.value)}catch(e){scores.textContent=e.message}};
+raw.oninput=()=>scores.textContent='';
+document.querySelector('#clear').onclick=()=>{raw.value='';scores.textContent='';raw.focus()};
+</script></html>
