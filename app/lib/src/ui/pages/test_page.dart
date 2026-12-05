@@ -198,9 +198,7 @@ class _TrialViewState extends State<_TrialView> {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
-            onPressed: trial.status == TrialStatus.presenting
-                ? null
-                : _endTest,
+            onPressed: trial.status == TrialStatus.presenting ? null : _endTest,
             child: const Text('End test'),
           ),
         ),
@@ -297,10 +295,13 @@ class _TrialViewState extends State<_TrialView> {
             children: [
               for (final (i, d) in Direction.values.indexed) ...[
                 if (i > 0) const SizedBox(width: HlSpace.md),
-                choice(d.label, () => setState(() {
-                  _direction = d;
-                  _step = _Step.urgency;
-                })),
+                choice(
+                  d.label,
+                  () => setState(() {
+                    _direction = d;
+                    _step = _Step.urgency;
+                  }),
+                ),
               ],
             ],
           ),
@@ -311,7 +312,10 @@ class _TrialViewState extends State<_TrialView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(header: true, child: Text('How soon?', style: t.headlineSmall)),
+        Semantics(
+          header: true,
+          child: Text('How soon?', style: t.headlineSmall),
+        ),
         const SizedBox(height: HlSpace.xl),
         Row(
           children: [
@@ -320,10 +324,7 @@ class _TrialViewState extends State<_TrialView> {
               choice(u.label, () {
                 final d = _direction;
                 if (d == null || token == null) return;
-                scope.study.answer(
-                  token,
-                  Response(direction: d, urgency: u),
-                );
+                scope.study.answer(token, Response(direction: d, urgency: u));
               }),
             ],
           ],

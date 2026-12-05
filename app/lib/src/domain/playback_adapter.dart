@@ -182,9 +182,7 @@ PlaybackRequest adaptPlayback(
     );
   }
 
-  final amplitude = hasStrength
-      ? _androidAmplitude(strength)
-      : null;
+  final amplitude = hasStrength ? _androidAmplitude(strength) : null;
 
   String? fallback;
   if (carrier != null) {
@@ -201,7 +199,8 @@ PlaybackRequest adaptPlayback(
     }
     fallback = result.reason;
   } else if (caps.platform == HapticPlatform.android) {
-    fallback = 'Frequency control not reported (needs Android 16 hardware '
+    fallback =
+        'Frequency control not reported (needs Android 16 hardware '
         'support).';
   }
 
@@ -249,7 +248,8 @@ EnvelopeResult buildEnvelope(
       if (hold < limits.minControlPointMs) {
         return (
           points: null,
-          reason: 'Pulse of ${s.durationMs} ms is too short for this '
+          reason:
+              'Pulse of ${s.durationMs} ms is too short for this '
               "motor's envelope steps.",
         );
       }
@@ -264,15 +264,20 @@ EnvelopeResult buildEnvelope(
   if (points.length > limits.maxControlPoints) {
     return (
       points: null,
-      reason: 'Cue needs ${points.length} envelope steps; motor allows '
+      reason:
+          'Cue needs ${points.length} envelope steps; motor allows '
           '${limits.maxControlPoints}.',
     );
   }
   for (final p in points) {
     if (p.durationMs < limits.minControlPointMs ||
         p.durationMs > limits.maxControlPointMs) {
-      return (points: null, reason: 'Envelope step of ${p.durationMs} ms is '
-          'outside the motor limits.');
+      return (
+        points: null,
+        reason:
+            'Envelope step of ${p.durationMs} ms is '
+            'outside the motor limits.',
+      );
     }
   }
   if (plan.totalMs > limits.maxDurationMs) {

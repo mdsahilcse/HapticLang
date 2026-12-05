@@ -24,6 +24,22 @@ abstract interface class LocalStore {
   Future<void> saveProfile(UserProfile profile);
   Future<Loaded<List<StudyBlock>>> loadBlocks();
   Future<void> saveBlocks(List<StudyBlock> blocks);
+
+  /// Named JSON documents for newer features (touch profile, sessions).
+  /// Returns null when absent; a problem when present but unreadable.
+  Future<Loaded<Object?>> loadDoc(String name);
+  Future<void> saveDoc(String name, Object json);
+}
+
+/// Largest named document accepted.
+const int maxDocBytes = 2 * 1024 * 1024;
+
+final RegExp _docName = RegExp(r'^[a-z][a-z0-9_]{0,40}$');
+
+void _checkDocName(String name) {
+  if (!_docName.hasMatch(name)) {
+    throw ArgumentError.value(name, 'name', 'invalid document name');
+  }
 }
 
 /// Session-only store for tests and previews.
@@ -55,6 +71,21 @@ final class MemoryStore implements LocalStore {
   Future<void> saveBlocks(List<StudyBlock> blocks) async {
     blockWrites++;
     _blocks = List.of(blocks);
+  }
+
+  final Map<String, String> docs = {};
+
+  @override
+  Future<Loaded<Object?>> loadDoc(String name) async {
+    _checkDocName(name);
+    final text = docs[name];
+    return (value: text == null ? null : jsonDecode(text), problem: null);
+  }
+
+  @override
+  Future<void> saveDoc(String name, Object json) async {
+    _checkDocName(name);
+    docs[name] = jsonEncode(json);
   }
 }
 
@@ -95,6 +126,22 @@ final class FileStore implements LocalStore {
     'version': resultsVersion,
     'blocks': [for (final b in blocks) b.toJson()],
   });
+
+  @override
+  Future<Loaded<Object?>> loadDoc(String name) {
+    _checkDocName(name);
+    return _read<Object?>(
+      File('${directory.path}/$name.json'),
+      maxDocBytes,
+      (o) => o,
+    );
+  }
+
+  @override
+  Future<void> saveDoc(String name, Object json) {
+    _checkDocName(name);
+    return _write(File('${directory.path}/$name.json'), json);
+  }
 
   static List<StudyBlock> _blocksFromJson(Object? raw) {
     if (raw is! Map<String, Object?>) {

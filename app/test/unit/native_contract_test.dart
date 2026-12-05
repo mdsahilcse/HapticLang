@@ -100,44 +100,45 @@ void main() {
     });
   });
 
-  test('method channel sends token, renderer and validated arguments',
-      () async {
-    final calls = <MethodCall>[];
-    messenger.setMockMethodCallHandler(channel, (call) async {
-      calls.add(call);
-      return switch (call.method) {
-        'capabilities' => _android16,
-        'play' => {'status': 'requested', 'applied': 'androidEnvelope'},
-        'storageDirectory' => '/data/user/0/dev.hapticlang/files',
-        _ => null,
-      };
-    });
-    final output = MethodChannelHapticOutput();
-    final caps = await output.capabilities();
-    const profile = UserProfile();
-    final req = adaptPlayback(
-      encodeCue(
-        const Cue(direction: Direction.left, urgency: Urgency.now),
-        TimingSpec.forProfile(profile),
-      ),
-      profile,
-      caps,
-    );
-    final result = await output.play(req, 5);
-    await output.cancel(token: 5);
-    final dir = await appDataDirectory();
+  test(
+    'method channel sends token, renderer and validated arguments',
+    () async {
+      final calls = <MethodCall>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        return switch (call.method) {
+          'capabilities' => _android16,
+          'play' => {'status': 'requested', 'applied': 'androidEnvelope'},
+          'storageDirectory' => '/data/user/0/dev.hapticlang/files',
+          _ => null,
+        };
+      });
+      final output = MethodChannelHapticOutput();
+      final caps = await output.capabilities();
+      const profile = UserProfile();
+      final req = adaptPlayback(
+        encodeCue(
+          const Cue(direction: Direction.left, urgency: Urgency.now),
+          TimingSpec.forProfile(profile),
+        ),
+        profile,
+        caps,
+      );
+      final result = await output.play(req, 5);
+      await output.cancel(token: 5);
+      final dir = await appDataDirectory();
 
-    expect(result, isA<NativeRequested>());
-    final play = calls[1].arguments as Map<Object?, Object?>;
-    expect(play['token'], 5);
-    expect(play['renderer'], 'androidEnvelope');
-    expect(play['carrierHz'], 170.0);
-    expect(calls[2].arguments, {'token': 5});
-    expect(dir!.path, endsWith('/files/hapticlang'));
-  });
+      expect(result, isA<NativeRequested>());
+      final play = calls[1].arguments as Map<Object?, Object?>;
+      expect(play['token'], 5);
+      expect(play['renderer'], 'androidEnvelope');
+      expect(play['carrierHz'], 170.0);
+      expect(calls[2].arguments, {'token': 5});
+      expect(dir!.path, endsWith('/files/hapticlang'));
+    },
+  );
 
-  test('native playbackInterrupted calls reach Dart as token events',
-      () async {
+  test('native playbackInterrupted calls reach Dart as token events', () async {
     final output = MethodChannelHapticOutput();
     final events = <NativeInterruption>[];
     final sub = output.interruptions.listen(events.add);
@@ -165,8 +166,7 @@ void main() {
     expect(events.last.reason, isNotEmpty);
   });
 
-  test('no native host: no capability, unsupported play, no storage',
-      () async {
+  test('no native host: no capability, unsupported play, no storage', () async {
     final output = MethodChannelHapticOutput();
     expect((await output.capabilities()).canVibrate, isFalse);
     final req = adaptPlayback(

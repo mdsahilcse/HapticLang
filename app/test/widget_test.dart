@@ -55,7 +55,8 @@ Future<void> _runTest(
   semantics.dispose();
 }
 
-Response _correct(Cue c) => Response(direction: c.direction, urgency: c.urgency);
+Response _correct(Cue c) =>
+    Response(direction: c.direction, urgency: c.urgency);
 
 void main() {
   testWidgets('opens on Practice with Turn left now and Feel cue', (
@@ -82,7 +83,10 @@ void main() {
     tester,
   ) async {
     final app = await pumpApp(tester, caps: Hardware.absent);
-    expect(find.text('This phone can show the rhythm on screen.'), findsWidgets);
+    expect(
+      find.text('This phone can show the rhythm on screen.'),
+      findsWidgets,
+    );
     await tester.tap(find.text('Preview rhythm'));
     await tester.pump(_pastCue);
     expect(app.output.plays, isEmpty);
@@ -123,8 +127,9 @@ void main() {
     expect(app.output.plays, hasLength(2));
   });
 
-  testWidgets('test asks for a comfort check before the first vibration test',
-      (tester) async {
+  testWidgets('test asks for a comfort check before the first vibration test', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await _openTab(tester, 'Test');
     expect(find.text('Check comfort'), findsOneWidget);

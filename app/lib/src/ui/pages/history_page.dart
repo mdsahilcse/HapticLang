@@ -137,8 +137,10 @@ class _Latest extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text('Latest ${block.conditions.mode.label.toLowerCase()}',
-              style: t.titleMedium),
+          child: Text(
+            'Latest ${block.conditions.mode.label.toLowerCase()}',
+            style: t.titleMedium,
+          ),
         ),
         Muted(_date(block.startedAt), style: t.bodySmall),
         const SizedBox(height: HlSpace.md),
@@ -167,9 +169,7 @@ class _Latest extends StatelessWidget {
           const SizedBox(height: HlSpace.lg),
           Text('Mix-ups', style: t.titleSmall),
           for (final m in s.mixUps)
-            line(
-              mixUpLine(m.played, m.answered, m.count),
-            ),
+            line(mixUpLine(m.played, m.answered, m.count)),
         ],
       ],
     );

@@ -114,6 +114,20 @@ class FakeHapticOutput implements HapticOutput {
         NativeRequested(applied: request.renderer, detail: 'fake');
   }
 
+  /// Raw sequence plays: (args, requested renderer).
+  final List<(Map<String, Object?>, Renderer)> rawPlays = [];
+
+  @override
+  Future<NativeResult> playArgs(
+    Map<String, Object?> args,
+    Renderer requested,
+  ) async {
+    rawPlays.add((args, requested));
+    final g = gate;
+    if (g != null) await g.future;
+    return NativeRequested(applied: requested, detail: 'fake');
+  }
+
   @override
   Future<void> cancel({int? token}) async => cancels.add(token);
 }

@@ -60,10 +60,7 @@ void main() {
       expect(r.requested.carrierHz, 170);
       final points = r.envelope!;
       // Envelope duration equals the plan: timing survives adaptation.
-      expect(
-        points.fold<int>(0, (s, p) => s + p.durationMs),
-        r.plan.totalMs,
-      );
+      expect(points.fold<int>(0, (s, p) => s + p.durationMs), r.plan.totalMs);
       expect(points.every((p) => p.frequencyHz == 170), isTrue);
     });
 
@@ -113,7 +110,10 @@ void main() {
       Hardware.iphone,
     ];
     for (final cue in Cue.all) {
-      final baseline = encodeCue(cue, TimingSpec.forProfile(const UserProfile()));
+      final baseline = encodeCue(
+        cue,
+        TimingSpec.forProfile(const UserProfile()),
+      );
       for (final caps in fixtures) {
         final r = _adapt(caps, cue: cue);
         expect(r.plan.pulseCount, baseline.pulseCount);

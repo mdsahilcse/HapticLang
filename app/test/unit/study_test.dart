@@ -108,7 +108,8 @@ void main() {
     for (var i = 0; i < 8; i++) {
       b = _step(
         b,
-        (t) => Response(direction: t.cue.direction.other, urgency: t.cue.urgency),
+        (t) =>
+            Response(direction: t.cue.direction.other, urgency: t.cue.urgency),
       );
     }
     expect(b.score.direction, 0);

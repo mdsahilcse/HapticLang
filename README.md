@@ -1,6 +1,22 @@
 # HapticLang
 
-HapticLang teaches four navigation messages through touch. Short then long means left. Long then short means right. After a pause, one tap means soon and two mean now. A versioned JSON cue describes the message. The app adapts its playback to the phone, the user’s preferred spacing and where they carry it.
+HapticLang turns navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
+
+[Watch the 42-second emulator walkthrough](design/review/expanded/visual-walkthrough.mp4) · [Mobile screenshots](design/review/expanded/README.md) · [Demo script](design/DEMO_SCRIPT.md)
+
+## Try a message
+
+On the **Compose** tab, open the JSON editor and paste this example.
+
+```json
+{"version":2,"domain":"navigation","direction":"left","distance_m":150,"urgency":"important","confirmation":"ask"}
+```
+
+The first short and long pulses mean left. Two ticks place the turn in the 50–200 m band. A hold asks for confirmation. The entire message repeats because the instruction is important. Change just the direction and compare the first group.
+
+Switch to **Notification** to encode a category and count band with the same urgency and confirmation rules. The confirmation field describes a reply state or request. The app runs these examples locally.
+
+Each domain supports 144 combinations. The software decoder receives the domain and timing profile and reconstructs the four fields from pulse durations and gaps. Enter distance in whole metres. An exact distance or count maps to a band. The same rhythm can have different meanings across domains.
 
 ## Try it on a phone
 
@@ -14,14 +30,15 @@ This sideloadable build uses a development signing key. The checksum is in [SHA2
 
 **iPhone.** The [compiled iPhone app](releases/ios/HapticLang-unsigned-iphone.zip) is unsigned. To install it, open [Runner.xcworkspace](app/ios/Runner.xcworkspace) in Xcode, select the Runner target and choose your Apple development team under Signing & Capabilities. Select your connected iPhone and run. Xcode may ask you to enable Developer Mode or use a bundle identifier available to your team.
 
-[Watch the Android practice walkthrough](design/review/android-mobile/visual-practice.mp4). The emulator displays each rhythm on screen. A supported phone offers **Feel cue**.
+## Personalize and measure
 
-## First session
+1. Open **Device** from the vibration icon. See which controls the phone supports. Android can request carrier frequency on compatible envelope hardware. On supported iPhones, texture uses Core Haptics sharpness. A fixed-strength motor uses rhythm.
+2. Use **Calibrate** to find comfortable settings and practice distinguishing durations and tick counts. Select the environment you want to test.
+3. In **Studio**, compare the edited and saved patterns before saving. Change one setting at a time. If the phone lacks a control, check Device for the fallback.
+4. In **Decode**, choose a domain. Identify all four fields after playback. **Insights** shows field scores, whole-message accuracy, mix-ups and suggestions.
+5. Use **Copy CSV** in Insights and paste the export into the [offline score sheet](design/score.html). Track phone model and participant count separately. For touch recognition, use real vibration sessions.
 
-1. In Settings, play the sample and choose a comfortable spacing. Set the phone placement to match how you’ll carry it.
-2. In Practice, press **Feel cue**. Change only the direction and feel how the first two pulses reverse. Then change the timing and compare the ending.
-3. Open Test and answer both questions for each of the eight cues. History shows how often you recognized each field and both together. On devices that offer **Preview rhythm**, the exercise is saved as on-screen practice.
-4. Open Device details to see the supported controls and the playback mode used. The Practice menu copies or imports a cue. History can copy your results as CSV. Profiles and results are stored on the phone.
+The earlier two-field exercise is under **More → Four-cue trainer**. Its results use a different scoring system.
 
 ## Build from source
 

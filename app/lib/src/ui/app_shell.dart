@@ -75,15 +75,13 @@ class _AppShellState extends State<AppShell> {
   void _openSettings() {
     AppScope.of(context).playback.stop();
     unawaited(
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
-      ),
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
     );
   }
 
-  void _toast(String text) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(text)));
+  void _toast(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _copyCue() async {
     await Clipboard.setData(ClipboardData(text: _cue.value.encode()));
@@ -115,9 +113,9 @@ class _AppShellState extends State<AppShell> {
         ('Copy cue', _copyCue),
         ('Paste cue', _pasteCue),
       ],
-      AppSection.history
-          when AppScope.of(context).study.history.isNotEmpty =>
-        [('Copy results (CSV)', _copyResults)],
+      AppSection.history when AppScope.of(context).study.history.isNotEmpty => [
+        ('Copy results (CSV)', _copyResults),
+      ],
       _ => const <(String, Future<void> Function())>[],
     };
     return [

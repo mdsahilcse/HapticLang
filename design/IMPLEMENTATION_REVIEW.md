@@ -1,14 +1,25 @@
-# Review for the next implementation pass
+# Mobile design review · 5 December 2026
+
+On the Android 16 emulator, I checked Communicate, Studio, Calibrate, Decode, Insights and Device at the system’s 200% font setting. The original Communicate tab split inside the word. Studio offered to play a vibration even when the emulator could only show the sequence. I checked the revised screens in dark mode at the same scale. Compose fits on one line and Studio offers a preview on the emulator. The review used the system font fallback. Roobert needs a separate layout check once licensed files are available.
+
+## Reading the timeline
+
+Keep the legend next to the drawing. Suggested wording is “Wider pulses last longer. Taller pulses feel stronger. The line below each group marks its meaning.” Label the groups with the actual message fields, such as Left, 50–200 m and Please confirm. Add a smooth-to-crisp key when texture is available. During a blind trial keep the meanings hidden until the answer is submitted.
+
+For a future legend, use solid green for direction or category, blue for distance or count, charcoal for confirmation and red for attention. On the light background use #3A5C0F, #245A87, #171A16 and #A1301C. On the dark background use #C6F06C, #91CCFF, #EEF1EA and #FFB4A6. Keep text labels so the groups can be identified without colour. Actual playback depends on the device and the selected pattern.
+
+## Earlier four-cue trainer review
+
 
 Recheck each observation against the latest build. Keep working changes and add regression coverage.
 
-## What a person should see
+### What a person should see
 
 Open Learn directly. Give the rhythm and the play control priority. Explain the selected cue in ordinary words, for example “Short then long means left. Two taps mean now.” Make it easy to change just one part and compare. Keep device details in settings or the Studio inspector. Use a single clear action per step, modest headings, real icons, and compact controls. Remove redundant titles, tutorial prose, decorative panels and status badges. The references in MASTER_PROMPT.md illustrate how familiar audio tools handle time, playback and navigation.
 
 Use the same time scale when comparing cues at the same width and profile. Mark elapsed time and the gap between groups. Keep labels legible at 360 px and 200% text by stacking them outside the drawing when needed. Show an unmistakable keyboard focus ring around selected and filled controls. Test phone portrait, narrow desktop and 1440 px in both themes. Keep unavailable actions out of the main path and give a clear recovery when a device cannot vibrate.
 
-## Reliability and evidence
+### Reliability and evidence
 
 - Claim the playback request before awaiting native dispatch. Invalidate stale responses on stop, replacement, disposal and lifecycle interruption. Exercise a delayed adapter and ensure an old cancellation cannot stop a newer play.
 - Bind scoring to the current completed presentation. Reject foreign, premature, late and duplicate answers. Retry the same cue after failed playback without scoring. Remove answer hints from semantics as well as the visible screen. Keep the profile and actual output stable through a block.
@@ -18,7 +29,7 @@ Use the same time scale when comparing cues at the same width and profile. Mark 
 
 See the eight-factor matrix in MASTER_PROMPT.md. Keep going through persistence, exchange and the remaining local milestones when a platform SDK or device is missing.
 
-## First rendered review
+### First rendered review
 
 Isolated Flutter widget renders of Learn and Studio at 390, 360 (2× text), 800 and 1440 showed the following. These used a substitute font and a minimal shell. Verify final icons and type in the packaged app.
 

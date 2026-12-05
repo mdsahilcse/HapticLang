@@ -55,6 +55,10 @@ final class NativeInterruption {
 abstract interface class HapticOutput {
   Future<DeviceCapabilities> capabilities();
   Future<NativeResult> play(PlaybackRequest request, int token);
+
+  /// Sends prepared `play` arguments (used by full haptic sequences, which
+  /// carry per-pulse arrays). [requested] is the renderer asked for.
+  Future<NativeResult> playArgs(Map<String, Object?> args, Renderer requested);
   Future<void> cancel({int? token});
 
   /// System-initiated stops reported by the native adapter.
@@ -99,13 +103,20 @@ final class MethodChannelHapticOutput implements HapticOutput {
   }
 
   @override
-  Future<NativeResult> play(PlaybackRequest request, int token) async {
+  Future<NativeResult> play(PlaybackRequest request, int token) =>
+      playArgs(request.toChannelArgs(token), request.renderer);
+
+  @override
+  Future<NativeResult> playArgs(
+    Map<String, Object?> args,
+    Renderer requested,
+  ) async {
     try {
       final raw = await _channel.invokeMethod<Map<Object?, Object?>>(
         'play',
-        request.toChannelArgs(token),
+        args,
       );
-      return parseNativeResult(raw, request.renderer);
+      return parseNativeResult(raw, requested);
     } on MissingPluginException {
       return const NativeUnsupported('No vibration support on this device.');
     } on PlatformException catch (e) {
@@ -140,10 +151,7 @@ NativeInterruption? parseNativeInterruption(Object? raw) {
 }
 
 /// Validates the native play reply. Exposed for tests.
-NativeResult parseNativeResult(
-  Map<Object?, Object?>? raw,
-  Renderer requested,
-) {
+NativeResult parseNativeResult(Map<Object?, Object?>? raw, Renderer requested) {
   final status = raw?['status'];
   final detail = raw?['detail'];
   final text = detail is String ? detail : '';

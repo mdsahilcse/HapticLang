@@ -226,9 +226,7 @@ class _DataSection extends StatelessWidget {
       );
       if (!ok) return;
       await study.clearHistory();
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Results cleared.')),
-      );
+      messenger.showSnackBar(const SnackBar(content: Text('Results cleared.')));
     }
 
     return Column(
@@ -238,7 +236,10 @@ class _DataSection extends StatelessWidget {
         if (study.problem case final p?)
           Padding(
             padding: const EdgeInsets.only(bottom: HlSpace.sm),
-            child: Text(p, style: TextStyle(color: HlColors.of(context).danger)),
+            child: Text(
+              p,
+              style: TextStyle(color: HlColors.of(context).danger),
+            ),
           ),
         Wrap(
           spacing: HlSpace.sm,
@@ -273,9 +274,10 @@ class DeviceDetailsPage extends StatelessWidget {
         child: ListenableBuilder(
           listenable: Listenable.merge([scope.playback, scope.profile]),
           builder: (context, _) => PageBody(
-            children: deviceDetailRows(scope.playback, scope.profile.profile)
-                .map((r) => _DetailRow(label: r.$1, value: r.$2))
-                .toList(),
+            children: deviceDetailRows(
+              scope.playback,
+              scope.profile.profile,
+            ).map((r) => _DetailRow(label: r.$1, value: r.$2)).toList(),
           ),
         ),
       ),
@@ -293,16 +295,22 @@ List<(String, String)> deviceDetailRows(
   final request = playback.prepare(comfortSample, profile);
   final last = playback.lastRequest;
   return [
-    ('Vibration motor', switch ((caps.hasActuator, caps.isSimulator)) {
-      (_, true) => 'Simulator, no motor',
-      (true, _) => 'Available',
-      _ => 'Not available',
-    }),
+    (
+      'Vibration motor',
+      switch ((caps.hasActuator, caps.isSimulator)) {
+        (_, true) => 'Simulator, no motor',
+        (true, _) => 'Available',
+        _ => 'Not available',
+      },
+    ),
     if (caps.osVersion.isNotEmpty) ('System', caps.osVersion),
     ('Strength control', caps.amplitudeControl ? 'Available' : 'Not available'),
     ('Frequency control', _frequencyText(caps)),
     if (caps.platform == HapticPlatform.ios)
-      ('Sharpness control', caps.sharpnessControl ? 'Available' : 'Not available'),
+      (
+        'Sharpness control',
+        caps.sharpnessControl ? 'Available' : 'Not available',
+      ),
     ('Output for practice', request.appliedSummary),
     if (request.fallbackReason case final r?) ('Why this output', r),
     if (last != null) ...[

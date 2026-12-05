@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Licensed font files (Roobert) — keep out of the public repo
+/assets/fonts/*.otf
+/assets/fonts/*.ttf
+/assets/fonts/*.woff*

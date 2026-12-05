@@ -240,10 +240,11 @@ class HapticChannel(private val context: Context, messenger: BinaryMessenger) :
         private const val RENDERER_AMPLITUDE = "androidAmplitude"
         private const val RENDERER_TIMING = "androidTiming"
 
-        // Leading zero-length off entry plus up to 16 segments (Dart RhythmBounds).
-        private const val MAX_ENTRIES = 17
-        private const val MAX_SEGMENT_MS = 1000L
-        private const val MAX_TOTAL_MS = 5000L
+        // Leading zero-length off entry plus up to 128 segments. Matches Dart
+        // SequenceBounds (full messages); single cues stay well inside.
+        private const val MAX_ENTRIES = 129
+        private const val MAX_SEGMENT_MS = 2000L
+        private const val MAX_TOTAL_MS = 30000L
         private const val MAX_AMPLITUDE = 255
 
         private fun isEmulator(): Boolean =

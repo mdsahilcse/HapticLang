@@ -31,6 +31,13 @@ ThemeData buildTheme(Brightness brightness, {TargetPlatform? platform}) {
 
   final base = ThemeData(
     useMaterial3: true,
+    // Roobert (Displaay Type Foundry) is the app typeface. It is a licensed
+    // font, so the files are not in the repository: add them under
+    // assets/fonts/ and uncomment the `fonts:` block in pubspec.yaml (see
+    // assets/fonts/README.md). Until then Flutter falls back to the
+    // platform font, so builds never break.
+    fontFamily: hlFontFamily,
+    fontFamilyFallback: hlFontFallback,
     brightness: brightness,
     colorScheme: scheme,
     platform: platform,
@@ -74,19 +81,20 @@ ThemeData buildTheme(Brightness brightness, {TargetPlatform? platform}) {
       ).copyWith(side: focusRing),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(HlSize.tapTarget, HlSize.tapTarget),
-        foregroundColor: c.text,
-        side: BorderSide(color: c.divider),
-        shape: shape,
-        textStyle: t.titleMedium?.copyWith(fontWeight: FontWeight.w500),
-      ).copyWith(
-        side: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.focused)
-              ? BorderSide(color: c.text, width: 3)
-              : BorderSide(color: c.divider),
-        ),
-      ),
+      style:
+          OutlinedButton.styleFrom(
+            minimumSize: const Size(HlSize.tapTarget, HlSize.tapTarget),
+            foregroundColor: c.text,
+            side: BorderSide(color: c.divider),
+            shape: shape,
+            textStyle: t.titleMedium?.copyWith(fontWeight: FontWeight.w500),
+          ).copyWith(
+            side: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.focused)
+                  ? BorderSide(color: c.text, width: 3)
+                  : BorderSide(color: c.divider),
+            ),
+          ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(

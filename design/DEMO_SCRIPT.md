@@ -1,31 +1,29 @@
-# HapticLang Hackathon Demo
+# HapticLang phone demonstration
 
-## Opening
+Aim for a three-minute recording. Capture the installed app and the actual phone model. A screen recording can show the timing. Ask a judge to hold the phone for the tactile demonstration.
 
-“You're walking through a crowded event. Your phone vibrates. Was it telling you to turn left now, or right in a moment? HapticLang sends both pieces of information as one rhythm. It teaches you the parts, then checks whether you can recognize them by touch.”
+## 0:00–0:30 · Give the judge a message
 
-## Show the Cue
+“Imagine your phone is in your pocket. You need to turn left in about 150 metres, and someone wants you to confirm. Here’s how that instruction feels.”
 
-On the phone, select **Left** and **Now**. Point to the direction group, the longer pause, and the timing group. Start playback so the judge can see the playhead and the two separate groups. Switch **Left** to **Right** while keeping **Now** and replay.
+Open Communicate. Choose Left, 50–200 m, Important and Please confirm. Play the message.
 
-“I changed the direction. The final pulses stayed the same, so timing carries the same meaning in both messages.”
+## 0:30–1:05 · Change one field
 
-## Show the Adaptation
+“Short then long means left. Two ticks give the distance range. The hold asks for confirmation. The message repeats because it’s important.”
 
-Show the device, pace, and context controls that are implemented in the recorded build. If physical playback is available, replay the same cue with a changed setting and describe the confirmed difference. If frequency control is available on the recording device, show its detected capability and the applied value. Show the phone model and the actual output mode.
+Change Left to Right. Replay. Open the structured message and show the decoding check. Explain that the decoder knows the selected domain and timing profile. Switch to Notification to show how the same rules express a category, count, urgency and reply.
 
-## Show Recognition
+## 1:05–1:45 · Adjust the rhythm
 
-Record a tester after brief guided practice. Show one scored trial from playback through both answers, then cut to the completed results. Use the tester’s real counts for correct full cues, direction, and timing. Display device, profile, context, and completed trials alongside the result. A visible waveform practice session can demonstrate the interaction and should carry its own results label.
+Open Device. Name the output the phone actually supports. Demonstrate one audible or visible difference only if it occurs. In Studio compare the saved rhythm with wider gaps. Show how Calibrate uses short-versus-long and tick-count answers to suggest settings. Save the profile and show its environment.
 
-## Closing
+## 1:45–2:35 · Let someone decode
 
-“HapticLang turns a structured message into a tactile pattern and preserves its meaning as the playback changes. The recognition test tells us which parts people actually learn and where the patterns need improvement.”
+With permission, record a participant trying Decode on a stationary phone. Keep the screen out of sight during vibration. Show one complete trial, then cut to the end of the actual session. Show Insights and read the number of completely correct messages, the denominator and one field score.
 
-## Recording Checklist
+## 2:35–3:00 · Explain the evidence
 
-- Keep the video within five minutes. Aim for roughly 2½ minutes if the flow fits.
-- Capture the running app on the tested phone. Record platform, output mode, and tested hardware in `BUILD_STATUS.md`.
-- Capture one uninterrupted take from tapping Feel cue to answering the recognition questions.
-- Add any physical pilot figures only after testing. Keep visual practice, automated tests, native compilation, and observed haptics distinguishable in the slides and narration.
-- Use the organizer’s presentation order and complete the App Development checklist. [Presentation format](https://snh.hiringspectov.com/submission/format/) · [Submission form](https://snh.hiringspectov.com/submission/)
+Report the number of testers, phone, placement, replays and complete trials. Describe a recurring mix-up and the adjustment it suggests. If you have a second comparable session, show both results and explain the order. If only simulator evidence is available, label the demonstration on-screen practice and report human testing as pending.
+
+Keep the final video within the organizer’s five-minute limit. [Submission format](https://snh.hiringspectov.com/submission/format/)

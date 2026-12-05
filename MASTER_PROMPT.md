@@ -2,7 +2,11 @@
 
 Deliver an installable Android APK and an iOS phone app for SNH-AD-02. The phone’s vibration motor is the primary interface. Desktop and browser previews serve internal visual practice. Keep packaging, pairing, networking, and desktop features out of the mobile release work.
 
-## First minute on a phone
+## Expanded mobile release
+
+The 5 December handoff expands the main experience to Communicate, Studio, Calibrate, Decode, Insights and Device. Follow [the expanded roadmap](ROADMAP_CHATGPT.md) for these screens and the version 2 grammar. Use [the build record](BUILD_STATUS.md) for current verification. The two-field version 1 trainer remains available through More. The older Practice, Test and History requirements below describe that trainer.
+
+## First minute in the four-cue trainer
 
 Open on Practice with “Turn left now” as the current cue. Show the rhythm at a consistent time scale. Put one full-width “Feel cue” button directly beneath it. On a device without an actuator use “Preview rhythm”. Let people change direction and urgency without scrolling past a tutorial. Provide a comfortable sample in Settings before the first blind exercise. Turn off playback on backgrounding or cancellation.
 

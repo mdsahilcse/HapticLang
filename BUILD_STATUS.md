@@ -1,21 +1,97 @@
 # HapticLang mobile build status
 
-Updated 5 December 2026 after Claude Code implementation and Codex verification. Only Android and iOS are release targets.
+Verified 5 December 2026. Claude Code implemented and tested the expanded app. Codex independently ran the 140-test suite, reviewed the mobile screens and packaged the Android and iPhone builds.
 
 ## Summary
 
-| Check | Latest verified result |
+| Check | Latest verified result (5 Dec, third pass) |
 | --- | --- |
+| Formatting | `dart format --set-exit-if-changed lib test integration_test` → 0 changed (the first run reformatted 39 files to the Dart 3.14 style, including old trainer files; formatting only) |
 | Static analysis | `flutter analyze` → No issues found |
-| Unit and widget tests | `flutter test` → 95 passed, 0 failed |
-| Android release APK | [HapticLang.apk](releases/android/HapticLang.apk), 48.5 MB, Android 7 or later. Development key for sideloading. APK v2 signature and SHA-256 checksum verified. Installed and launched on the Android 16 emulator. |
-| Android native adapter | All four integration tests passed again on the Android 16 arm64 emulator after the interruption fix. |
-| iOS unsigned device build | [Unsigned arm64 app](releases/ios/HapticLang-unsigned-iphone.zip) compiled with Xcode 27.2 for iOS 15 or later. Install through a signed Xcode build. |
-| iOS simulator | Launched on an iPhone 17 simulator running iOS 27.2. All four native integration tests passed. [Practice screenshot](design/review/ios-mobile/practice.png). Physical iPhone and signing identity pending. |
+| Unit and widget tests | `flutter test` → **140 passed, 0 failed**. This includes every earlier trainer test, `lab_engine_test`, `lab_widget_test` (15) and `semantic_distance_test` |
+| Android integration (emulator-5580, Android 16 API 36 arm64) | `flutter test integration_test -d emulator-5580` → **9 passed** (4 trainer + 5 lab) |
+| iOS integration (HapticLangQA simulator, iOS 27.2) | `flutter test integration_test -d 7DD761EB-3E50-4892-A099-28CAA2CD7B4C` → **9 passed** |
+| Android release APK | `flutter build apk --release` → [HapticLang.apk](releases/android/HapticLang.apk), 50.1 MB (was 48.5 MB), development key. SHA-256 `1f9de4cc8e953ff6dc1c8f0dae5c47cfd7cab281be7ce467ea23ddc564d3e4dd`; `shasum -a 256 -c SHA256SUMS` → OK. Installed with `flutter install --release`. `flutter run --release --no-resident` opened the lab (Communicate, with Compose/Studio/Calibrate/Decode/Insights tabs). |
+| iOS unsigned device build | `xcodebuild … -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build` → succeeded (`build/ios/dd-device/Build/Products/Release-iphoneos/Runner.app`). The [current unsigned iPhone archive](releases/ios/HapticLang-unsigned-iphone.zip) passed archive integrity checks. Its Runner and App.framework binaries target arm64 iPhoneOS. |
+| iOS unsigned simulator build | `xcodebuild … -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build` → succeeded |
 | Physical playback (felt output) | **Not verified.** No physical handset |
-| Recognition pilot | Not started. Procedure in `design/PHONE_PILOT.md` |
+| Recognition pilot | Not started. No accuracy figures exist. Procedure in `design/PHONE_PILOT.md` |
 
-## Mobile checks
+## Third pass (5 December, evening): full challenge engine — verified in software
+
+### What it contains
+
+- **Sections.** New five-section app (`app/lib/src/lab/`): Communicate (bottom-bar label "Compose"), Studio, Calibrate, Decode and Insights, plus a Device screen. Production `main()` opens this lab. The earlier trainer is unchanged and reachable from the ⋮ menu as "Four-cue trainer".
+- **Messages.** Semantic messages in two domains: navigation (direction, distance, urgency, confirmation) and notification (category, count, urgency, confirmation). Input comes from fields or JSON.
+- **Grammar.** One tactile grammar with per-pulse duration, intensity, texture/frequency and urgency-driven repetition. A touch profile and environment presets personalize it. Grammar semantics were not changed in this pass.
+- **Device adaptation.** Android timing, amplitude and the API 36 envelope with per-pulse Hz; iOS per-pulse intensity and sharpness; on-screen display. Native limits are 128 segments, 2,000 ms per segment and 30,000 ms per message (`HapticChannel.kt`, `AppDelegate.swift`).
+- **Machine decoder** (`machine_decoder.dart`). It reads the on/off **durations only**, but it is **given two shared inputs: the sender's timing profile (`SignalTiming`, scaled by the touch profile and environment) and the message domain** (which selects the vocabulary). It does not infer either one, and it ignores strength and texture. The round-trip test therefore shows the grammar is unambiguous *when the receiver knows the timing profile and domain*. It is not a blind decoder. The Communicate "Decoding check" text and the code comments now say this.
+- **Decoding and results.** Blind decode sessions, per-field accuracy, confusions, recommendations, before/after comparison and CSV export.
+- **Roobert.** No `.otf` files are in `app/assets/fonts/` (only the README), so the pubspec fonts block stays commented and the platform fallback font is used.
+
+### Fixes made while verifying
+
+| Area | Problem | Fix | Regression test |
+| --- | --- | --- | --- |
+| Analyzer | `local_store.dart` returned the wrong closure type in `loadDoc`; `lab_controller.dart` did not use an initializing formal; `sequence_adapter.dart` used `!= null ? !` | Explicit type argument `_read<Object?>`; private named parameter `required this._store` (callers still pass `store:`); `envelope?.first.frequencyHz` | `flutter analyze` clean |
+| Decode scroll | After "Next message", the page kept the old scroll offset, so "Play message" was off-screen | Each message gets a fresh scroll position (`PageBody(key: ValueKey(_index))`) | The existing "a blind decode session is recorded" test now passes unchanged |
+| Decode scoring: renderer lock | The session required the *first* message's renderer for every message. The adapter chooses per message (e.g. envelope for a short routine message, amplitude for a long critical one), so later messages always failed with "vibration mode changed" and the session could not finish on such phones | Each play requires the renderer chosen for *that* message, so a native fallback still fails visibly. Felt and on-screen modes are never mixed in one session. The session records every renderer used (e.g. "Vibration with frequency control + Vibration with strength control") | "a session whose messages need different renderers finishes and records every renderer used" (failed before the fix) |
+| Decode scoring: profile | The revision and environment were read when the session *ended*, and each message used the *live* profile | The profile is frozen at session start and used for every message and for the record | "the session keeps the profile it started with" (failed before) |
+| Decode scoring: double tap | A second tap on "See results" before the save finished crashed or recorded a duplicate; a double tap on "Next message" could skip a message | `_next` ignores taps unless the answer is revealed and no save is in progress | "finishing twice records one session" (failed before) |
+| Layout at 200% text, 320 pt wide | `LabHeading` with a trailing widget overflowed by 135 px; the sequence legend overflowed by 29 px | `LabHeading` uses an `OverflowBar` (trailing widget moves below the title); legend labels are `Flexible` | Four "every section fits at 200% text…" tests |
+
+### New automated coverage
+
+- **`test/lab_widget_test.dart`**, 15 tests:
+  - Interruption: a native engine stop leaves the answers locked and a stale timer cannot mark the message heard. Leaving the foreground cancels the native token and nothing is scored.
+  - Accessibility: every section and the Device screen at 200% text on a 320×568 phone for four profiles (no motor, iOS simulator, fixed-strength Android, iPhone). No layout exceptions, including after scrolling to the end. `androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline` and `textContrastGuideline` are checked on each section's first screen.
+  - No-motor fallback: an on-screen preview, nothing sent natively, and all four dimensions reported "Approximated".
+- **`integration_test/lab_device_test.dart`** (new, 5 tests, real method channel):
+  - The longest message (21,538 ms, 41 segments, 21 pulses) passes native validation for each renderer.
+  - Real capabilities adapt and play short and long messages.
+  - Native rejects 130 entries.
+  - `SequencePlayer` stop beats the late timer.
+  - Production `main()` opens `LabShell`, and leaving the foreground stops a message.
+
+Emulator log (verbatim, software requests and replies only; nothing was felt):
+
+```
+LAB longest=21538ms segments=41 pulses=21
+LAB play requested=androidTiming reply=requested applied=androidTiming detail="createWaveform"
+LAB play requested=androidAmplitude reply=requested applied=androidAmplitude detail="createWaveform"
+LAB play requested=androidEnvelope reply=requested applied=androidAmplitude detail="Envelope has 83 points; limit 16. createWaveform"
+LAB over-limit reply=failed "Waveform must have 2..129 entries."
+LAB main() launch=ok feel="Preview on screen" interrupted=ok
+```
+
+iOS simulator log: `LAB play requested=coreHaptics reply=unsupported "Simulator has no Taptic Engine."` and `LAB main() launch=ok feel="Preview on screen" interrupted=ok`.
+
+### Commands run in this pass (from `app/`, Flutter at `/private/tmp/hapticlang-toolchain/flutter/bin`)
+
+1. `flutter pub get` → resolved
+2. `dart format --set-exit-if-changed lib test integration_test` → 39 files reformatted, then 0 changed on rerun
+3. `flutter analyze` → 3 issues (1 error, 2 infos), fixed → No issues found
+4. `flutter test` → 124 passed, 1 failed (decode scroll). After the fixes and new tests → 140 passed
+5. `flutter test integration_test -d emulator-5580` → 9 passed (the first run had 2 failures in my new test, which checked `canVibrate` instead of the native `hasActuator`; corrected)
+6. `flutter test integration_test -d 7DD761EB-3E50-4892-A099-28CAA2CD7B4C` (HapticLangQA) → 9 passed
+7. `flutter build apk --release` → 50.1 MB
+8. `flutter build ios --config-only --no-codesign --release`, then:
+   - `xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/dd-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build` → succeeded
+   - `xcodebuild … -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/dd-sim CODE_SIGNING_ALLOWED=NO build` → succeeded
+9. `cp build/app/outputs/flutter-apk/app-release.apk ../releases/android/HapticLang.apk`, new `SHA256SUMS`, `shasum -a 256 -c SHA256SUMS` → OK
+10. `flutter install --release -d emulator-5580`, `flutter run --release -d emulator-5580 --no-resident`, `flutter screenshot` → the lab is visible on launch. That run rebuilt an arm64-only APK into `build/`; Codex rebuilt the universal APK with `--target-platform android-arm,android-arm64,android-x64`, verified all three native libraries, installed the packaged APK and confirmed the Communicate screen after cold launch. The APK passed v2 signature verification and uses the same signing certificate as the previous release.
+
+### Still unverified after this pass
+
+- **Felt output.** Any felt output, on any phone. Recognition accuracy (no Decode sessions with people).
+- **Core Haptics.** Per-pulse intensity and sharpness arrays: Swift compiles, but the simulator has no Taptic Engine, so the path was never executed.
+- **Android envelope on hardware.** The API 36 envelope path for full messages ran on the emulator only, as a native fallback (16-point limit). A successful multi-point envelope message on hardware was not observed.
+- **Mixed renderers.** Mixed-renderer sessions are recorded with a combined renderer label. Insights compares sessions by felt vs on-screen, not by renderer.
+- **Android preemption.** Android has no callback when another app or system vibration preempts ours, so such a message would still be scored as heard. Foreground loss is handled.
+- **Accessibility depth.** Guideline checks ran on each section's first viewport. A manual TalkBack/VoiceOver walk-through has not been done.
+- **Roobert.** The font files are absent.
+
+## Historical mobile checks for the earlier trainer
 
 Codex reran `flutter analyze`, `flutter test` and `flutter test integration_test -d emulator-5580` on the final revision. Android accepted timing and envelope requests in the integration harness. The emulator UI correctly uses visual practice. A scripted eight-cue exercise persisted across a cold restart. The final APK also retained pocket placement and spaced timing after restart. [Android screenshots and test procedure](design/review/android-mobile/README.md).
 
@@ -151,7 +227,7 @@ These are software requests and replies only. Nothing was felt or measured.
 
 ## Next objective
 
-Install `releases/android/HapticLang.apk` on a physical Android phone and run the `design/PHONE_PILOT.md` checks:
+Install `releases/android/HapticLang.apk` on a physical Android phone. First run `flutter test integration_test/lab_device_test.dart -d <phone-id>` and record whether `androidEnvelope` is applied for real messages. Then feel a routine, an important and a critical message in Communicate, and run one 8-message Decode session. Then run the `design/PHONE_PILOT.md` checks for the trainer:
 1. All four cues, in hand and in pocket.
 2. Confirm "Stop" and backgrounding end the vibration at once.
 3. Check Device details.

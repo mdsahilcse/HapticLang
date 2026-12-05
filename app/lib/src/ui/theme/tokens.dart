@@ -1,8 +1,8 @@
 /// Shared design tokens: palette, spacing, radii.
 ///
 /// One neutral page background, thin dividers and a single accent for the
-/// current action. Typography follows the platform (Roboto on Android,
-/// San Francisco on iOS); no custom font is bundled.
+/// current action. Typography uses Roobert when its licensed font files are
+/// bundled (see assets/fonts/README.md), otherwise the platform font.
 library;
 
 import 'package:material_ui/material_ui.dart';
@@ -98,3 +98,9 @@ abstract final class HlSize {
 
 /// Monospaced numerals for durations and scores.
 const List<FontFeature> tabularFigures = [FontFeature.tabularFigures()];
+
+/// App typeface family name, as declared in pubspec.yaml.
+const String hlFontFamily = 'Roobert';
+
+/// Used for any glyph Roobert lacks, or when it is not bundled.
+const List<String> hlFontFallback = ['Roboto', '.SF Pro Text', 'sans-serif'];

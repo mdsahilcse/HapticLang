@@ -15,11 +15,8 @@ import 'local_store.dart';
 import 'playback_controller.dart';
 
 class StudyController extends ChangeNotifier {
-  StudyController(
-    this._store, {
-    this.random,
-    DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+  StudyController(this._store, {this.random, DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
 
   final LocalStore _store;
 
@@ -147,10 +144,13 @@ class StudyController extends ChangeNotifier {
   }
 
   void _persistAndReport() {
-    _persist().then((_) {}, onError: (Object e) {
-      _problem = 'Your result could not be saved: $e';
-      notifyListeners();
-    });
+    _persist().then(
+      (_) {},
+      onError: (Object e) {
+        _problem = 'Your result could not be saved: $e';
+        notifyListeners();
+      },
+    );
   }
 
   Future<void> _persist() => _store.saveBlocks(_history);

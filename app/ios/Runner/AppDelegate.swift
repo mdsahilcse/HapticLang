@@ -34,9 +34,9 @@ import UIKit
 /// Cancel is token-scoped: a stale token never stops a newer cue.
 final class HapticChannel {
   private static let channelName = "dev.hapticlang/haptics"
-  private static let maxEntries = 17
-  private static let maxSegmentMs = 1000
-  private static let maxTotalMs = 5000
+  private static let maxEntries = 129
+  private static let maxSegmentMs = 2000
+  private static let maxTotalMs = 30000
   private static let defaultSharpness: Float = 0.5
 
   private let channel: FlutterMethodChannel
@@ -143,12 +143,19 @@ final class HapticChannel {
     }
     let intensity = clamp01((args["intensity"] as? NSNumber)?.floatValue ?? 0.8)
     let sharpness = clamp01((args["sharpness"] as? NSNumber)?.floatValue ?? Self.defaultSharpness)
+    // Optional per-pulse values (full HapticLang messages). One entry per
+    // "on" pulse; a missing or short array falls back to the scalar.
+    let intensities = (args["intensities"] as? [NSNumber])?.map { clamp01($0.floatValue) }
+    let sharpnesses = (args["sharpnesses"] as? [NSNumber])?.map { clamp01($0.floatValue) }
 
     do {
       let engine = try readyEngine()
       try? player?.stop(atTime: CHHapticTimeImmediate)
       let pattern = try CHHapticPattern(
-        events: events(timings, intensity: intensity, sharpness: sharpness), parameters: [])
+        events: events(
+          timings, intensity: intensity, sharpness: sharpness,
+          intensities: intensities, sharpnesses: sharpnesses),
+        parameters: [])
       let next = try engine.makeAdvancedPlayer(with: pattern)
       next.completionHandler = { [weak self] _ in
         DispatchQueue.main.async { self?.finished(token: token) }
@@ -180,17 +187,26 @@ final class HapticChannel {
   }
 
   /// Even indices are "off" entries, odd indices are "on" pulses.
-  private func events(_ timings: [Int], intensity: Float, sharpness: Float) -> [CHHapticEvent] {
+  private func events(
+    _ timings: [Int], intensity: Float, sharpness: Float,
+    intensities: [Float]? = nil, sharpnesses: [Float]? = nil
+  ) -> [CHHapticEvent] {
     var events: [CHHapticEvent] = []
     var elapsedMs = 0
+    var pulse = 0
     for (i, ms) in timings.enumerated() {
       if i % 2 == 1 && ms > 0 {
+        let level = (intensities != nil && pulse < intensities!.count)
+          ? intensities![pulse] : intensity
+        let sharp = (sharpnesses != nil && pulse < sharpnesses!.count)
+          ? sharpnesses![pulse] : sharpness
+        pulse += 1
         events.append(
           CHHapticEvent(
             eventType: .hapticContinuous,
             parameters: [
-              CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
-              CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+              CHHapticEventParameter(parameterID: .hapticIntensity, value: level),
+              CHHapticEventParameter(parameterID: .hapticSharpness, value: sharp),
             ],
             relativeTime: Double(elapsedMs) / 1000,
             duration: Double(ms) / 1000))

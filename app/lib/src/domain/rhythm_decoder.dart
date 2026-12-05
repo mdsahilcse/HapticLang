@@ -41,8 +41,7 @@ Cue decodeRhythm(
     throw const RhythmDecodeException('Rhythm must end with a pulse.');
   }
 
-  bool near(int ms, int nominal) =>
-      (ms - nominal).abs() <= nominal * tolerance;
+  bool near(int ms, int nominal) => (ms - nominal).abs() <= nominal * tolerance;
 
   final groups = <List<_Pulse>>[[]];
   for (final iv in intervals) {

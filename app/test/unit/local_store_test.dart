@@ -33,23 +33,25 @@ void main() {
     expect(blocks.value, isEmpty);
   });
 
-  test('profile and results persist across a new store (app restart)',
-      () async {
-    const profile = UserProfile(
-      pace: Pace.spaced,
-      context: CarryContext.inPocket,
-      sampleConfirmed: true,
-    );
-    final first = FileStore(dir);
-    await first.saveProfile(profile);
-    await first.saveBlocks([_finishedBlock()]);
+  test(
+    'profile and results persist across a new store (app restart)',
+    () async {
+      const profile = UserProfile(
+        pace: Pace.spaced,
+        context: CarryContext.inPocket,
+        sampleConfirmed: true,
+      );
+      final first = FileStore(dir);
+      await first.saveProfile(profile);
+      await first.saveBlocks([_finishedBlock()]);
 
-    final restarted = FileStore(dir);
-    expect((await restarted.loadProfile()).value, profile);
-    final blocks = (await restarted.loadBlocks()).value;
-    expect(blocks.single.toJson(), _finishedBlock().toJson());
-    expect(File('${dir.path}/profile.json.tmp').existsSync(), isFalse);
-  });
+      final restarted = FileStore(dir);
+      expect((await restarted.loadProfile()).value, profile);
+      final blocks = (await restarted.loadBlocks()).value;
+      expect(blocks.single.toJson(), _finishedBlock().toJson());
+      expect(File('${dir.path}/profile.json.tmp').existsSync(), isFalse);
+    },
+  );
 
   test('writes are serialized: the last save wins', () async {
     final store = FileStore(dir);
@@ -78,9 +80,8 @@ void main() {
   });
 
   test('oversized results file is refused', () async {
-    File(
-      '${dir.path}/results.json',
-    ).writeAsStringSync('x' * (maxResultsFileBytes + 1));
+    File('${dir.path}/results.json')
+        .writeAsStringSync('x' * (maxResultsFileBytes + 1));
     final loaded = await FileStore(dir).loadBlocks();
     expect(loaded.value, isEmpty);
     expect(loaded.problem, contains('too large'));

@@ -3,9 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hapticlang/src/domain/cue.dart';
 
-Matcher _rejects(CueErrorCode code) => throwsA(
-  isA<CueFormatException>().having((e) => e.code, 'code', code),
-);
+Matcher _rejects(CueErrorCode code) =>
+    throwsA(isA<CueFormatException>().having((e) => e.code, 'code', code));
 
 void main() {
   const leftNow = Cue(direction: Direction.left, urgency: Urgency.now);
@@ -19,9 +18,9 @@ void main() {
   });
 
   test('serialization is deterministic and matches the fixture', () {
-    final fixture = File(
-      'test/fixtures/cue_navigation_left_now.json',
-    ).readAsStringSync().trim();
+    final fixture = File('test/fixtures/cue_navigation_left_now.json')
+        .readAsStringSync()
+        .trim();
     expect(leftNow.encode(), fixture);
     expect(leftNow.encode(), leftNow.encode());
   });

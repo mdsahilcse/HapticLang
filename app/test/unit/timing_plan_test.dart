@@ -54,10 +54,7 @@ void main() {
             expect(plan.totalMs, lessThanOrEqualTo(RhythmBounds.maxTotalMs));
             expect(plan.segments.first.on, isTrue);
             expect(plan.segments.last.on, isTrue);
-            expect(
-              plan.pulseCount,
-              2 + (cue.urgency == Urgency.now ? 2 : 1),
-            );
+            expect(plan.pulseCount, 2 + (cue.urgency == Urgency.now ? 2 : 1));
             // Long stays clearly longer than short; pause stays the longest gap.
             expect(spec.longMs / spec.shortMs, greaterThanOrEqualTo(2));
             expect(spec.gapOutMs, greaterThan(spec.gapInMs * 2));

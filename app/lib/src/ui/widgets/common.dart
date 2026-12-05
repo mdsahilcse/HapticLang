@@ -67,10 +67,7 @@ class Muted extends StatelessWidget {
 }
 
 /// Everyday description of the output this phone will use.
-String outputLine(
-  PlaybackController playback,
-  UserProfile profile,
-) {
+String outputLine(PlaybackController playback, UserProfile profile) {
   if (!playback.capabilitiesLoaded) return 'Checking vibration…';
   final caps = playback.capabilities;
   if (!caps.canVibrate) {
@@ -115,9 +112,8 @@ class PlaybackMessage extends StatelessWidget {
           children: [
             Text(
               message,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: c.danger),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: c.danger),
             ),
             Wrap(
               spacing: HlSpace.sm,

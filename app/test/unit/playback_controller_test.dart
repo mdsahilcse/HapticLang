@@ -39,32 +39,34 @@ void main() {
     });
   });
 
-  test('token is claimed before the native reply; stop during dispatch wins',
-      () {
-    fakeAsync((async) {
-      setUpWith(FakeHapticOutput()..gate = Completer<void>());
-      unawaited(playback.refreshCapabilities());
-      async.flushMicrotasks();
-      PresentationOutcome? outcome;
-      unawaited(
-        playback
-            .present(playback.prepare(_leftNow, const UserProfile()))
-            .then((o) => outcome = o),
-      );
-      async.flushMicrotasks();
-      expect(playback.state, isA<PlaybackStarting>());
-      final token = output.plays.single.$2;
-      playback.stop();
-      async.flushMicrotasks();
-      expect(outcome, PresentationOutcome.interrupted);
-      expect(output.cancels, [token]);
-      // The late native reply for the stopped token is ignored.
-      output.gate!.complete();
-      async.flushMicrotasks();
-      expect(playback.state, isA<PlaybackIdle>());
-      playback.dispose();
-    });
-  });
+  test(
+    'token is claimed before the native reply; stop during dispatch wins',
+    () {
+      fakeAsync((async) {
+        setUpWith(FakeHapticOutput()..gate = Completer<void>());
+        unawaited(playback.refreshCapabilities());
+        async.flushMicrotasks();
+        PresentationOutcome? outcome;
+        unawaited(
+          playback
+              .present(playback.prepare(_leftNow, const UserProfile()))
+              .then((o) => outcome = o),
+        );
+        async.flushMicrotasks();
+        expect(playback.state, isA<PlaybackStarting>());
+        final token = output.plays.single.$2;
+        playback.stop();
+        async.flushMicrotasks();
+        expect(outcome, PresentationOutcome.interrupted);
+        expect(output.cancels, [token]);
+        // The late native reply for the stopped token is ignored.
+        output.gate!.complete();
+        async.flushMicrotasks();
+        expect(playback.state, isA<PlaybackIdle>());
+        playback.dispose();
+      });
+    },
+  );
 
   test('an old cancel never stops a newer cue', () {
     fakeAsync((async) {
@@ -126,7 +128,10 @@ void main() {
         expect(playback.state, isA<PlaybackPlaying>());
 
         async.elapse(const Duration(milliseconds: 400));
-        output.interruptNatively(output.lastToken, 'The haptic engine was reset.');
+        output.interruptNatively(
+          output.lastToken,
+          'The haptic engine was reset.',
+        );
         async.flushMicrotasks();
         expect(outcome, PresentationOutcome.interrupted);
         expect(
@@ -228,14 +233,12 @@ void main() {
     });
   });
 
-  test('a native fallback fails a scored presentation that needs one mode',
-      () {
+  test('a native fallback fails a scored presentation that needs one mode', () {
     fakeAsync((async) {
       setUpWith(
         FakeHapticOutput(
           caps: Hardware.capableAndroid,
-          reply: (_) =>
-              const NativeRequested(applied: Renderer.androidTiming),
+          reply: (_) => const NativeRequested(applied: Renderer.androidTiming),
         ),
       );
       unawaited(playback.refreshCapabilities());

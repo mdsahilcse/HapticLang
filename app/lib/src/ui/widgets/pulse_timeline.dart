@@ -189,11 +189,7 @@ class _TimeRow extends StatelessWidget {
                 children: [
                   // Invisible full-height row keeps the Stack's height.
                   Opacity(opacity: 0, child: Text('0', style: style)),
-                  Positioned(
-                    right: width - spanEnd,
-                    top: 0,
-                    child: end,
-                  ),
+                  Positioned(right: width - spanEnd, top: 0, child: end),
                 ],
               ),
             );
@@ -211,9 +207,8 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HlColors.of(context);
-    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
-      color: c.muted,
-    );
+    final style = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: c.muted);
     final direction = plan.segments
         .where((s) => s.on && s.group == CueGroup.direction)
         .map((s) => s.durationMs == plan.spec.longMs ? 'long' : 'short')
@@ -292,7 +287,11 @@ class _RhythmPainter extends CustomPainter {
         canvas
           ..drawLine(Offset(x + 3, y0), Offset(x + w - 3, y0), tick)
           ..drawLine(Offset(x + 3, y0 - 3), Offset(x + 3, y0 + 3), tick)
-          ..drawLine(Offset(x + w - 3, y0 - 3), Offset(x + w - 3, y0 + 3), tick);
+          ..drawLine(
+            Offset(x + w - 3, y0 - 3),
+            Offset(x + w - 3, y0 + 3),
+            tick,
+          );
       }
       t += s.durationMs;
     }

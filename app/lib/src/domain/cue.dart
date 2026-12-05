@@ -54,8 +54,7 @@ final class Cue {
   CueKind get kind => CueKind.navigation;
 
   /// Everyday meaning, e.g. "Turn left now".
-  String get meaning =>
-      'Turn ${direction.label.toLowerCase()} ${urgency.wire}';
+  String get meaning => 'Turn ${direction.label.toLowerCase()} ${urgency.wire}';
 
   /// Short form for lists and history, e.g. "Left now".
   String get shortName => '${direction.label} ${urgency.wire}';

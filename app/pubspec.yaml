@@ -72,6 +72,20 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
 
+  # Roobert (licensed, see assets/fonts/README.md). Uncomment after copying
+  # the font files into assets/fonts/ — a declared file that is missing
+  # breaks the build.
+  # fonts:
+  #   - family: Roobert
+  #     fonts:
+  #       - asset: assets/fonts/Roobert-Regular.otf
+  #       - asset: assets/fonts/Roobert-Medium.otf
+  #         weight: 500
+  #       - asset: assets/fonts/Roobert-SemiBold.otf
+  #         weight: 600
+  #       - asset: assets/fonts/Roobert-Bold.otf
+  #         weight: 700
+
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a

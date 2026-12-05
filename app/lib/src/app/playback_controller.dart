@@ -77,8 +77,7 @@ class PlaybackController extends ChangeNotifier {
   DeviceCapabilities get capabilities => _caps;
   bool get capabilitiesLoaded => _capsLoaded;
   PlaybackState get state => _state;
-  bool get isBusy =>
-      _state is PlaybackStarting || _state is PlaybackPlaying;
+  bool get isBusy => _state is PlaybackStarting || _state is PlaybackPlaying;
 
   /// The cue currently starting or playing, if any.
   Cue? get activeCue => switch (_state) {

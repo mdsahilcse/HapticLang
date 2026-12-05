@@ -24,3 +24,5 @@ local.properties
 !/.claude/agents/explorer.md
 !/.claude/agents/reviewer.md
 !/.claude/agents/docs-researcher.md
+/design/results/
+/app/android/.kotlin/

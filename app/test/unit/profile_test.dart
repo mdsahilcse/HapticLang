@@ -18,11 +18,8 @@ void main() {
       const UserProfile(pace: Pace.spaced, strength: Strength.gentle),
     );
     expect(
-      UserProfile.fromJson({
-        'version': 1,
-        'pace': 'standard',
-        'strength': null,
-      }).strength,
+      UserProfile.fromJson({'version': 1, 'pace': 'standard', 'strength': null})
+          .strength,
       Strength.systemDefault,
     );
   });

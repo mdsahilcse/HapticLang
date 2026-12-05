@@ -5,15 +5,58 @@
 body{font:17px/1.5 system-ui,sans-serif;color:#192217;background:#fafbf8;margin:4vh auto;padding:0 20px;max-width:740px}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:21px}textarea{box-sizing:border-box;width:100%;min-height:125px;padding:12px;font:14px monospace;border:1px solid #697264;border-radius:8px}button{font:inherit;padding:11px 20px;border:0;border-radius:8px;background:#34560f;color:white;cursor:pointer}button+button{color:#24311c;background:transparent}strong{font-weight:650}section{border-top:1px solid #bfc9b9;margin-top:22px}small{color:#475440}p{overflow-wrap:anywhere}output{display:block;margin-top:18px;white-space:pre-line;font-variant-numeric:tabular-nums}label{display:block;margin-bottom:6px}
 </style>
 <main><small>HapticLang</small><h1>Phone test scores</h1>
-<p>Open History on your phone. In the menu, choose <strong>Copy results (CSV)</strong>. Paste the full export below. Each export includes earlier rounds, so replace the previous paste when you test again.</p>
-<label for="raw">Results from the app</label><textarea id="raw" spellcheck="false" autocorrect="off" placeholder="block_id,started_at_utc,mode,…"></textarea>
+<p>Open Insights and tap <strong>Copy CSV</strong>. For the four-cue trainer, use History and choose Copy results (CSV). Paste the full export below. Each export includes earlier rounds, so replace the previous paste when you test again.</p>
+<label for="raw">Results from the app</label><textarea id="raw" spellcheck="false" autocorrect="off" placeholder="started_at,domain,profile_revision,…"></textarea>
 <button id="calculate">Calculate scores</button><button id="clear">Clear</button>
 <output id="scores" aria-live="polite"></output>
-<section><h2>How to read your score</h2><p>You get one point when you identify both parts of a cue. Six correct out of eight gives 75%. Direction and timing scores show which part needs practice.</p>
+<section><h2>How to read your score</h2><p>A whole message counts when every field is correct. Six correct out of eight gives 75%. Compare field scores to see which part needs practice. Each Decode round shows its playback mode. Use vibration rounds for claims about recognition by touch.</p>
 <p>For a demo, record the phone model and number of people separately. One person can complete several rounds. Report every complete round in the condition you chose before testing.</p>
 <small>This page works offline. It reads the app’s original CSV in this window and sends nothing over the network.</small></section></main>
 <script>
+function csvRows(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted;
+  }else if(!quoted&&(c===','||c==='\n')){
+   row.push(cell);cell='';
+   if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
+  }else if(c!=='\r')cell+=c;
+ }
+ if(quoted)throw Error('A quoted value is incomplete. Copy the full export.');
+ row.push(cell);if(row.some(Boolean))rows.push(row);return rows;
+}
 function calculate(text){
+ text=text.trim();
+ if(text.startsWith('block_id,'))return trainerScores(text);
+ const [head,...rows]=csvRows(text);
+ const keys=['identity_ok','magnitude_ok','urgency_ok','confirmation_ok','all_ok'];
+ if(!head||!['started_at','domain','profile_revision','environment','renderer','trial','replays',...keys].every(k=>head.includes(k)))throw Error('Paste the full CSV from Insights or the four-cue trainer.');
+ const groups=new Map();
+ for(const cells of rows){
+  if(cells.length!==head.length)throw Error('A row is incomplete.');
+  const r=Object.fromEntries(head.map((k,i)=>[k,cells[i]]));
+  if(!['navigation','notification'].includes(r.domain)||!r.started_at||!r.renderer||!keys.every(k=>['0','1'].includes(r[k]))||!/^[1-9]\d*$/.test(r.trial)||!/^\d+$/.test(r.replays))throw Error('Check the exported trial values.');
+  if(keys.slice(0,4).every(k=>r[k]==='1')!==(r.all_ok==='1'))throw Error('Whole-message and field scores disagree.');
+  const id=[r.started_at,r.domain,r.profile_revision,r.environment,r.renderer].join('|');
+  if(!groups.has(id))groups.set(id,[]);
+  const trials=groups.get(id);
+  if(trials.length+1!==Number(r.trial))throw Error('Repeated or missing trial. Paste a fresh export in its original order.');
+  trials.push(r);
+ }
+ if(!groups.size)return 'No recorded trials in this export.';
+ return [...groups.values()].map(trials=>{
+  const r=trials[0],nav=r.domain==='navigation';
+  const names=[nav?'Direction':'Category',nav?'Distance band':'Count band','Urgency','Confirmation','Whole message'];
+  const scores=keys.map((k,i)=>{
+   const n=trials.reduce((sum,x)=>sum+Number(x[k]),0);
+   return names[i]+'   '+n+'/'+trials.length+' ('+Number((100*n/trials.length).toFixed(1))+'%)';
+  });
+  return [r.renderer+' · '+r.domain,new Date(r.started_at).toLocaleString()+' · '+r.environment+' · profile '+r.profile_revision,scores.pop(),...scores,'Replays   '+trials.reduce((sum,x)=>sum+Number(x.replays),0)].join('\n');
+ }).join('\n\n');
+}
+function trainerScores(text){
  const [header,...rows]=text.trim().split(/\r?\n/).filter(x=>x.trim());
  const fields=(header||'').split(',');
  if(!'block_id started_at_utc mode output pace carrying completion trial status played_direction played_urgency answer_direction answer_urgency both_correct'.split(' ').every(k=>fields.includes(k)))throw Error('Paste the complete export, including its header.');

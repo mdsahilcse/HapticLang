@@ -59,18 +59,15 @@ final class Trial {
   bool get urgencyCorrect => response?.urgency == cue.urgency;
   bool get bothCorrect => directionCorrect && urgencyCorrect;
 
-  Trial _with({
-    TrialStatus? status,
-    Response? response,
-    int? presentationId,
-  }) => Trial(
-    index: index,
-    cue: cue,
-    status: status ?? this.status,
-    response: response ?? this.response,
-    isReplacement: isReplacement,
-    presentationId: presentationId ?? this.presentationId,
-  );
+  Trial _with({TrialStatus? status, Response? response, int? presentationId}) =>
+      Trial(
+        index: index,
+        cue: cue,
+        status: status ?? this.status,
+        response: response ?? this.response,
+        isReplacement: isReplacement,
+        presentationId: presentationId ?? this.presentationId,
+      );
 }
 
 enum BlockCompletion { inProgress, complete, incomplete }
@@ -110,9 +107,8 @@ final class StudyBlock {
     required BlockConditions conditions,
     Random? random,
   }) {
-    final cues = [
-      for (var i = 0; i < trialsPerCombination; i++) ...Cue.all,
-    ]..shuffle(random ?? Random());
+    final cues = [for (var i = 0; i < trialsPerCombination; i++) ...Cue.all]
+      ..shuffle(random ?? Random());
     return StudyBlock._(
       id: id,
       startedAt: startedAt,
@@ -149,9 +145,7 @@ final class StudyBlock {
 
   /// 1-based position among the scored slots (replacements don't add slots).
   int get position {
-    final done = trials
-        .where((t) => t.status == TrialStatus.answered)
-        .length;
+    final done = trials.where((t) => t.status == TrialStatus.answered).length;
     return (done + 1).clamp(1, scoredSlots);
   }
 
@@ -347,7 +341,8 @@ final class StudyBlock {
     final replacement = raw['replacement'];
     if (replacement is! bool) throw const FormatException('Bad replacement.');
     final status = _enum(TrialStatus.values, raw['status']);
-    if (status != TrialStatus.answered && status != TrialStatus.unscored &&
+    if (status != TrialStatus.answered &&
+        status != TrialStatus.unscored &&
         status != TrialStatus.pending) {
       throw const FormatException('Open trial in stored block.');
     }
@@ -458,8 +453,7 @@ Suggestion? suggestFor(StudyBlock block) {
       block.conditions.profile.pace == Pace.standard) {
     return Suggestion.trySpacedPace;
   }
-  if (s.directionMisses >= threshold &&
-      s.directionMisses >= s.urgencyMisses) {
+  if (s.directionMisses >= threshold && s.directionMisses >= s.urgencyMisses) {
     return Suggestion.practiceDirection;
   }
   if (s.urgencyMisses >= threshold) return Suggestion.practiceUrgency;

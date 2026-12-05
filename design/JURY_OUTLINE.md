@@ -15,36 +15,23 @@ A pedestrian in a crowded station might miss spoken directions. Checking a scree
 
 Our first use case is a controlled navigation exercise. People who prefer touch can practice while stationary. App developers can describe a cue without specifying the phone’s motor.
 
-## 3. Two small patterns make four messages
+## 3. Teach four pieces of meaning
 
-| Direction | First group | Timing | Final group |
-| --- | --- | --- | --- |
-| Left | Short, long | Soon | One tap |
-| Right | Long, short | Now | Two taps |
+Play a left turn in 150 metres with important urgency and a request for confirmation. Reverse the opening rhythm to turn right. Keep the other fields fixed so the audience can hear the explanation while feeling exactly one change. Switch to a notification and show how count takes the place of distance.
 
-Mix either direction with either ending. A longer pause separates the groups.
+## 4. Follow one message through the phone
 
-Show the phone timeline for Left / Now. At standard pace it lasts 1.28 seconds. Switch to Right and point to the unchanged ending.
+Show the version 2 JSON example in the README beside its timeline. Dart validates the fields, groups distance or count into a band and applies the user's profile and environment. Android can request amplitude and, on compatible envelope hardware, frequency. Core Haptics uses intensity and sharpness. Explain which output the demonstration phone actually used.
 
-## 4. How a phone reads a cue
-
-`{"version":1,"kind":"navigation","direction":"left","timing":"now"}`
-
-Flutter passes this message to a Dart encoder. The encoder validates the fields and uses the selected pace to calculate each pulse and pause. The timeline and the phone adapter read the same sequence. The core exercise runs locally without a server or account.
-
-Show one setting that changes playback on the tested device. Name the applied output. Describe the local storage used in the recorded build.
+The decoder knows the domain and timing profile. It reconstructs the fields from durations. Each domain has 144 combinations. A distance band can represent many exact distances.
 
 ## 5. Can people read it by touch?
 
-Play a known cue, change just the direction, then invite the audience to identify a hidden cue. The exercise presents each combination twice in shuffled order. Score direction, timing and the whole message separately. A person who consistently gets direction right but misses urgency gives us a specific part of the pattern to improve.
-
-Report the actual number of participants, completed trials, device and conditions. Until a physical pilot is recorded, describe this as the evaluation plan. Keep visual practice separate.
+Show the automated round-trip result from the build record. Then show Decode with the answer hidden. Report whole messages correct out of trials, field errors and replays from a consenting participant. Include placement, phone, participant count and session order. If physical results are pending, demonstrate the scoring workflow in visual practice and label it on the slide.
 
 ## 6. App Development checklist
 
-- Flutter and Dart target Android and iOS.
-- The local encoder, study controller and platform adapters handle the core workflow.
-- Android uses the vibrator API. iOS uses Core Haptics.
-- Core practice requires no account or hosted backend.
-- Before export, copy the verified persistence implementation, deployment artifacts, tested devices and outstanding platform limits from BUILD_STATUS.md. Include any transport actually demonstrated.
-- Disclose Claude Code implementation assistance, ChatGPT/Codex design and review assistance, and the dependencies shipped in the build.
+- Flutter and Dart run locally. Show the Android APK and describe iPhone signing.
+- Show Studio, calibration and one change suggested by Insights. Explain how a second blind session tests the adjustment.
+- Cite the tested builds, devices, storage and outstanding checks from the [build record](../BUILD_STATUS.md).
+- Credit Claude Code for implementation and ChatGPT/Codex for design and review. Include the shipped dependencies.

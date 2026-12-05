@@ -163,8 +163,9 @@ TimingPlan encodeCue(Cue cue, TimingSpec spec) {
 
 /// Longest cue for a spec. Rhythm drawings use this as a shared time scale
 /// so every cue at the same width and profile lines up.
-int longestCueMs(TimingSpec spec) =>
-    Cue.all.map((c) => encodeCue(c, spec).totalMs).reduce((a, b) => a > b ? a : b);
+int longestCueMs(TimingSpec spec) => Cue.all
+    .map((c) => encodeCue(c, spec).totalMs)
+    .reduce((a, b) => a > b ? a : b);
 
 void _checkBounds(TimingPlan plan) {
   if (plan.segments.length > RhythmBounds.maxSegments) {
