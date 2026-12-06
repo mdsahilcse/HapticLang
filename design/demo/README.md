@@ -16,10 +16,8 @@
 | 6:41 | Learn from the results |
 | 7:24 | Practise the original four cues |
 
-## Quick demo
+## Demo (3:18)
 
-[Watch the 28-second demo](HapticLang-demo.mp4) or download the [English captions](HapticLang-demo.srt).
+[Watch the demo](HapticLang-demo.mp4) or download the [English captions](HapticLang-demo.srt). It is the short, conversational version of the tutorial for the submission: what the buzz patterns mean, building a direction and an alert, Write, Studio, the Device check, Calibrate, a blind Decode round, Insights and the four-cue trainer. The footage uses HapticLang 1.1 on an Android emulator, so on-screen scores are sample practice.
 
-A phone buzzes at a fork in the road. The animation shows how a short pulse followed by a long one means left, and how reversing the order means right. Then the app shows how to build a message, type a word and try a blind round. The footage uses HapticLang 1.1 on an Android emulator. Md Sahil completed a physical-phone recognition test.
-
-[Five-slide PowerPoint](../submission/HapticLang-SNH-AD-02.pptx) · [Phone test guide](../PHONE_PILOT.md)
+[Six-slide PowerPoint](../submission/HapticLang-SNH-AD-02.pptx) · [Phone test guide](../PHONE_PILOT.md)

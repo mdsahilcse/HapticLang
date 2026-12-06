@@ -5,11 +5,13 @@ Latest software verification: 6 December 2026 (fourth pass, Compose → Write). 
 ## Tutorial and deck (6 December, evening)
 
 - **Tutorial:** an 8:30 narrated walkthrough (`design/demo/HapticLang-tutorial.mp4`, 9 chapters, English captions) and the same steps as text (`design/demo/TUTORIAL.md`). It was recorded from the packaged Android app on the emulator. Checks: a full ffmpeg decode with no errors, chapters intact after a remux, and sampled frames. On-screen scores in the video are emulator practice.
+- **Demo:** a 3:18 narrated demo (`design/demo/HapticLang-demo.mp4`, 9 chapters, captions) replaces the 28-second clip. The script was rewritten in a conversational tone and re-voiced, using the same emulator screens.
+- **iPhone release:** the home-screen name is now "HapticLang" (it was "Hapticlang") in `ios/Runner/Info.plist`. The packaged unsigned build was repackaged, not recompiled: its Info.plist carries the new name, and 68 macOS `._` metadata files were removed from the bundle. The compiled code is the same 1.1.0 (build 2) build from this morning, which already includes every source change. The next `flutter build ios` will produce the same name from source.
 - **Deck:** rebuilt as 6 slides in the SNH App Development order (Basic Information, Problem & Context, Solution Overview, App Development, Impact & Demo, and the App Development checklist), in the dense diagram-and-screenshot style of the reference decks. A PDF copy is included. Recognition accuracy is not quoted, because no physical-phone numbers were recorded.
 
 ## Demo and presentation revision
 
-Md Sahil reported completing physical recognition testing on a phone. The device, trial counts and scores were not supplied. The revised 28-second demo shows the workflow using emulator screens, animated pulse diagrams, and voice-only audio. The video decoded cleanly and the captions were checked against the recorded narration. The five-slide PowerPoint follows the organizer’s App Development order.
+Md Sahil reported completing physical recognition testing on a phone. The device, trial counts and scores were not supplied. The earlier 28-second demo showed the workflow using emulator screens, animated pulse diagrams, and voice-only audio. The video decoded cleanly and the captions were checked against the recorded narration. The five-slide PowerPoint follows the organizer’s App Development order.
 
 ## Fourth pass (6 December): Compose → Write — verified in software
 

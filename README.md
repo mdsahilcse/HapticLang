@@ -2,7 +2,7 @@
 
 HapticLang turns typed text, navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
 
-[Full tutorial (video + text)](design/demo/README.md) · [28-second demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) ([PDF](design/submission/HapticLang-SNH-AD-02.pdf)) · [Text rhythm screenshot](design/demo/write.png)
+[Full tutorial (video + text)](design/demo/README.md) · [3-minute demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) ([PDF](design/submission/HapticLang-SNH-AD-02.pdf)) · [Text rhythm screenshot](design/demo/write.png)
 
 ## Write a rhythm
 
@@ -34,7 +34,7 @@ adb install -r releases/android/HapticLang.apk
 
 This sideloadable build uses a development signing key. The checksum is in [SHA256SUMS](releases/android/SHA256SUMS).
 
-**iPhone.** The [compiled iPhone app](releases/ios/HapticLang-unsigned-iphone.zip) is unsigned. To install it, open [Runner.xcworkspace](app/ios/Runner.xcworkspace) in Xcode, select the Runner target and choose your Apple development team under Signing & Capabilities. Select your connected iPhone and run. Xcode may ask you to enable Developer Mode or use a bundle identifier available to your team.
+**iPhone.** The [compiled iPhone app](releases/ios/HapticLang-unsigned-iphone.zip) (version 1.1.0, build 2, iOS 15 or later) is unsigned and shows as HapticLang on the home screen. To install it, open [Runner.xcworkspace](app/ios/Runner.xcworkspace) in Xcode, select the Runner target and choose your Apple development team under Signing & Capabilities. Select your connected iPhone and run. Xcode may ask you to enable Developer Mode or use a bundle identifier available to your team.
 
 ## Personalize and measure
 
