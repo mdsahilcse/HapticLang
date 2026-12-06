@@ -2,7 +2,7 @@
 
 HapticLang turns typed text, navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
 
-[Full tutorial (video + text)](design/demo/README.md) · [3-minute demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) ([PDF](design/submission/HapticLang-SNH-AD-02.pdf)) · [Text rhythm screenshot](design/demo/write.png)
+[Full tutorial (video + text)](design/demo/README.md) · [3-minute demo](design/demo/HapticLang-demo.mp4) · [Text rhythm screenshot](design/demo/write.png)
 
 ## Write a rhythm
 

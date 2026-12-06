@@ -20,4 +20,4 @@
 
 [Watch the demo](HapticLang-demo.mp4) or download the [English captions](HapticLang-demo.srt). It is the short, conversational version of the tutorial for the submission: what the buzz patterns mean, building a direction and an alert, Write, Studio, the Device check, Calibrate, a blind Decode round, Insights and the four-cue trainer. The footage uses HapticLang 1.1 on an Android emulator, so on-screen scores are sample practice.
 
-[Six-slide PowerPoint](../submission/HapticLang-SNH-AD-02.pptx) · [Phone test guide](../PHONE_PILOT.md)
+[Phone test guide](../PHONE_PILOT.md)
