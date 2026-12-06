@@ -18,6 +18,7 @@ class HlColors extends ThemeExtension<HlColors> {
     required this.onAccent,
     required this.pulse,
     required this.danger,
+    this.surface = const Color(0xFFFFFFFF),
   });
 
   static const light = HlColors(
@@ -40,6 +41,7 @@ class HlColors extends ThemeExtension<HlColors> {
     onAccent: Color(0xFF18200B),
     pulse: Color(0xFFC6F06C),
     danger: Color(0xFFFFB4A6),
+    surface: Color(0xFF191C18),
   );
 
   final Color background;
@@ -52,6 +54,9 @@ class HlColors extends ThemeExtension<HlColors> {
   /// Pulse colour in rhythm drawings.
   final Color pulse;
   final Color danger;
+
+  /// Slightly raised fill for stages and inputs (white in light mode).
+  final Color surface;
 
   static HlColors of(BuildContext context) =>
       Theme.of(context).extension<HlColors>() ?? light;
@@ -72,6 +77,7 @@ class HlColors extends ThemeExtension<HlColors> {
       onAccent: l(onAccent, other.onAccent),
       pulse: l(pulse, other.pulse),
       danger: l(danger, other.danger),
+      surface: l(surface, other.surface),
     );
   }
 }

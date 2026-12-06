@@ -1,10 +1,92 @@
 # HapticLang mobile build status
 
-Verified 5 December 2026. Claude Code implemented and tested the expanded app. Codex independently ran the 140-test suite, reviewed the mobile screens and packaged the Android and iPhone builds.
+Latest software verification: 6 December 2026 (fourth pass, Compose → Write). Claude Code implemented and tested Write. Codex designed the launcher icon, checked the new composer on Android and packaged version 1.1.0 (build 2). The older verification sections describe previous releases.
 
-## Summary
+## Fourth pass (6 December): Compose → Write — verified in software
 
-| Check | Latest verified result (5 Dec, third pass) |
+### What changed
+
+- **Write / Fields switch.** A compact segmented switch now sits at the top of Compose. It stays in view at 200% text on a 320 pt phone because it comes before the intro. **Fields is still the default**, so structured directions and notifications open exactly as before, one tap away.
+- **Write mode** (`lib/src/lab/ui/pages/write_panel.dart`) accepts any Unicode text. Typing updates the rhythm drawing on every edit. The screen also shows:
+  - a byte strip (each character and its bits);
+  - part navigation (‹ Part 2 of 5 · "…" ›);
+  - a Feel / Preview / Stop button;
+  - the "On this phone" support table, with the fallback reason when there is one.
+
+  Five samples are included: `Hi 👋`, `On my way`, `Привет`, `你好` and `مرحبا`. Empty text shows an empty state, and nothing can be played.
+- **Text rhythm method** (`lib/src/lab/domain/text_rhythm.dart`). It is deterministic and reversible:
+  - The text is read as UTF-8 bytes, exactly as typed (no normalisation).
+  - Each byte becomes 8 pulses, most significant bit first: short pulse = 0, long pulse = 1.
+  - Pulses within a byte use the in-group gap; bytes are separated by the group gap.
+  - Text is split into parts of at most 4 bytes. Each part must also fit the native limits of 128 segments and 30,000 ms. With the slowest profile a part holds 2 bytes, and a character may span two parts; the byte strip labels continuation bytes.
+  - The limit is 160 UTF-8 bytes. Longer typed or pasted text is cut on a grapheme boundary, so emoji are never split.
+  - `decodeTextParts` recovers the text from durations and the shared timing profile alone. The screen runs this round trip live ("Reversible: … gives back exactly your text").
+  - **Labelled honestly** on screen: "an exact code for machines and patient practice, not a quick-to-learn language. For directions and alerts meant to be understood by feel, use Fields."
+- **Same playback path.** Parts go through `adaptSequence` → `SequencePlayer`, the path structured messages use. That gives them the touch profile and environment, device fallback (on-screen preview when there is no motor), native interruption, foreground-loss stop and token-scoped cancel. Editing the text, switching parts or switching mode stops a playing part, so the cursor never runs over a stale timeline.
+- **Compose typography and spacing.**
+  - Each mode opens with a small accent kicker, a headline (`headlineMedium`, weight 500, −0.5 tracking, 1.15 line height) and a muted lede at 1.5 line height.
+  - Section headings on Compose get 32 px above (other pages keep 24).
+  - Waveforms sit on a filled "stage". The new `HlColors.surface` token is white in light mode and `#191C18` in dark mode, so both themes stay balanced.
+  - Other sections were not redesigned. `LabHeading.top` defaults to the previous value.
+- `HapticSequence` gained `source` (non-null for text parts) and a `HapticSequence.custom` factory that enforces `checkBounds`. `blendTexture` is now shared by the grammar and the text encoder. Grammar sequences, the machine decoder and Decode scoring are unchanged.
+
+### Verification (from `app/`, Flutter 3.50.1 at `/private/tmp/hapticlang-toolchain/flutter/bin`)
+
+| Check | Result |
+| --- | --- |
+| `dart format lib test integration_test` | 0 files changed on the final run |
+| `flutter analyze` | No issues found |
+| `flutter test` | **170 passed, 0 failed** (was 140). New: `test/unit/text_rhythm_test.dart` (19) and the "Compose → Write" group in `test/lab_widget_test.dart` (11). All earlier tests pass **unchanged** |
+| Android integration, `flutter test integration_test -d emulator-5580` (Android 16 API 36 arm64) | **10 passed** (4 trainer + 6 lab). New test: a text part at the slowest profile through the real channel |
+| iOS integration, `flutter test integration_test -d 7DD761EB-3E50-4892-A099-28CAA2CD7B4C` (HapticLangQA, iOS 27.2) | **10 passed** |
+| `flutter build apk --release --target-platform android-arm,android-arm64,android-x64` | Succeeded. `build/app/outputs/flutter-apk/app-release.apk`, 50.3 MB, SHA-256 `a004e034dfaf460d25a22656654cad0518390f588b624f0edbadbb5f54f838e6`. [Packaged APK](releases/android/HapticLang.apk) passed v2 signature and checksum verification. It uses the previous release’s signing certificate and contains arm64, ARMv7 and x86-64 |
+| `flutter build ios --config-only --no-codesign --release`, then `xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build/ios/dd-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build` | Succeeded: `build/ios/dd-device/Build/Products/Release-iphoneos/Runner.app` (App.framework rebuilt 15:14). Codex packaged the [unsigned iPhone archive](releases/ios/HapticLang-unsigned-iphone.zip) and checked its archive integrity and arm64 iPhoneOS binaries |
+| `xcodebuild … -configuration Debug -sdk iphonesimulator … -derivedDataPath build/ios/dd-sim CODE_SIGNING_ALLOWED=NO build` | Succeeded |
+| Release APK on the emulator | `flutter install --release -d emulator-5580`, then `flutter run --release --no-resident --use-application-binary build/app/outputs/flutter-apk/app-release.apk`. `flutter screenshot` showed Compose opening in Fields with the Write / Fields switch at the top |
+
+What the new tests cover:
+
+- **Unit tests:**
+  - Empty text; bit order (`H` = `01001000` → S L S S L S S S); gap roles.
+  - Round trips for emoji, ZWJ families, flags, CJK, Arabic, Devanagari, combining vs precomposed é, and tabs and newlines.
+  - Determinism; 160-byte text in 40 bounded parts.
+  - Cutting text on a character boundary at the limit.
+  - The slowest profile, where every part stays ≤ 30,000 ms and characters span parts.
+  - Corrupted rhythms raise `TextDecodeException`.
+  - Adapter choice for no motor, iPhone, fixed-strength and envelope Android.
+- **Widget tests:**
+  - Fields is the default and Navigation / Notification still work.
+  - Empty state; an emoji part plays exactly the drawn timings.
+  - Editing while playing stops the part, cancels the native token and redraws the timeline, and the stale timer cannot fire.
+  - Stop cancels.
+  - Long-text part navigation; shortening the text keeps the selected part in range.
+  - Pasted text over the limit keeps the emoji whole.
+  - No motor previews on screen with nothing sent natively.
+  - A native engine stop shows "Try again"; leaving the foreground cancels.
+  - Write at 200% text on 320×568 for no-motor and iPhone, with tap-target, label and contrast guidelines checked.
+
+Emulator log for the new path (software requests and replies only, nothing felt):
+
+```
+LAB text parts=4 longest=29615ms segments=63
+LAB text requested=androidTiming reply=requested applied=androidTiming detail="createWaveform"
+LAB text requested=androidAmplitude reply=requested applied=androidAmplitude detail="createWaveform"
+LAB text requested=androidEnvelope reply=requested applied=androidAmplitude detail="Envelope has 127 points; limit 16. createWaveform"
+```
+
+iOS simulator: `LAB text requested=coreHaptics reply=unsupported "Simulator has no Taptic Engine."`
+
+### Phone checks and remaining limits
+
+- **Felt output and recognition.** Felt output of text parts is unverified on every phone. Nobody has tried to read the text code by touch. It is long (about 11 s per 4 bytes at default timing, and up to about 30 s per 2-byte part at the slowest profile). The screen says so and points people to Fields.
+- **Write on screen.** Codex installed the packaged APK on a separate Android 16 emulator, typed “OK”, observed 16 pulses and played the visual timeline. The deck and demo use app screenshots.
+- **Envelope rendering.** Text parts always exceed a 16-point envelope, so on such Android phones they use strength control. The fallback reason is shown.
+- **Unsaved text.** The written text is not persisted; it lasts until the app closes.
+- **Next objective.** Run a physical-phone pilot with the structured navigation vocabulary and compare perceived output for one short text part.
+
+## Third-pass summary (5 December)
+
+| Check | Verified result (5 Dec, third pass) |
 | --- | --- |
 | Formatting | `dart format --set-exit-if-changed lib test integration_test` → 0 changed (the first run reformatted 39 files to the Dart 3.14 style, including old trainer files; formatting only) |
 | Static analysis | `flutter analyze` → No issues found |

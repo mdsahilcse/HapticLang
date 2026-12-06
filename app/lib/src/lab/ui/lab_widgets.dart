@@ -47,9 +47,17 @@ class ValueChips extends StatelessWidget {
 
 /// Small heading with optional trailing widget.
 class LabHeading extends StatelessWidget {
-  const LabHeading(this.text, {super.key, this.trailing});
+  const LabHeading(
+    this.text, {
+    super.key,
+    this.trailing,
+    this.top = HlSpace.xl,
+  });
   final String text;
   final Widget? trailing;
+
+  /// Space above the heading.
+  final double top;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +67,7 @@ class LabHeading extends StatelessWidget {
     );
     final trailing = this.trailing;
     return Padding(
-      padding: const EdgeInsets.only(top: HlSpace.xl, bottom: HlSpace.sm),
+      padding: EdgeInsets.only(top: top, bottom: HlSpace.sm),
       // Side by side when both fit; otherwise the trailing widget moves
       // below the title (large text on narrow phones).
       child: trailing == null
@@ -89,6 +97,26 @@ class Panel extends StatelessWidget {
     ),
     child: child,
   );
+}
+
+/// Softly filled stage behind a waveform drawing.
+class Stage extends StatelessWidget {
+  const Stage({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = HlColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(HlSpace.lg),
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border.all(color: c.divider),
+        borderRadius: BorderRadius.circular(HlSize.controlRadius),
+      ),
+      child: child,
+    );
+  }
 }
 
 /// Shows a failed or interrupted sequence with a recovery action.

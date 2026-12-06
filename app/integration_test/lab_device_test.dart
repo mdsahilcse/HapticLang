@@ -16,6 +16,7 @@ import 'package:hapticlang/src/lab/domain/grammar.dart';
 import 'package:hapticlang/src/lab/domain/machine_decoder.dart';
 import 'package:hapticlang/src/lab/domain/semantic.dart';
 import 'package:hapticlang/src/lab/domain/sequence_adapter.dart';
+import 'package:hapticlang/src/lab/domain/text_rhythm.dart';
 import 'package:hapticlang/src/lab/domain/touch_profile.dart';
 import 'package:hapticlang/src/lab/ui/lab_shell.dart';
 import 'package:hapticlang/src/platform/haptic_output.dart';
@@ -147,6 +148,42 @@ void main() {
           request.renderer,
         );
         expect(reply, isA<NativeRequested>());
+        await output.cancel(token: token);
+      }
+    });
+
+    testWidgets('a written-text part at the slowest profile passes native '
+        'validation for every renderer', (tester) async {
+      final caps = await output.capabilities();
+      final rhythm = encodeText('Hi 👋 你好', _largest);
+      expect(
+        decodeTextParts([for (final p in rhythm.parts) p.sequence]),
+        rhythm.text,
+      );
+      final seq = rhythm.parts
+          .map((p) => p.sequence)
+          .reduce((a, b) => a.totalMs >= b.totalMs ? a : b);
+      debugPrint(
+        'LAB text parts=${rhythm.parts.length} longest=${seq.totalMs}ms '
+        'segments=${seq.segments.length}',
+      );
+      final forced = caps.platform == HapticPlatform.ios
+          ? [_Force.coreHaptics]
+          : [_Force.timing, _Force.amplitude, _Force.envelope];
+      for (final f in forced) {
+        final request = adaptSequence(seq, f);
+        final reply = await output.playArgs(
+          request.toChannelArgs(++token),
+          request.renderer,
+        );
+        debugPrint(
+          'LAB text requested=${request.renderer.name} '
+          'reply=${_describe(reply)}',
+        );
+        expect(
+          reply,
+          caps.hasActuator ? isA<NativeRequested>() : isA<NativeUnsupported>(),
+        );
         await output.cancel(token: token);
       }
     });

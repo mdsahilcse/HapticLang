@@ -1,0 +1,159 @@
+1
+00:00:00,420 --> 00:00:03,200
+Imagine walking through a station with your phone in
+
+2
+00:00:03,200 --> 00:00:04,240
+your pocket.
+
+3
+00:00:04,240 --> 00:00:05,320
+It buzzes.
+
+4
+00:00:05,320 --> 00:00:08,200
+Do you turn left, turn right, or just keep walking?
+
+5
+00:00:09,753 --> 00:00:12,953
+I can type a message and see its rhythm take shape.
+
+6
+00:00:12,953 --> 00:00:15,553
+Watch the bars change as I add a second letter.
+
+7
+00:00:16,920 --> 00:00:18,520
+I can play that text on a phone.
+
+8
+00:00:18,520 --> 00:00:21,460
+Here on the emulator, the moving bars show the timing.
+
+9
+00:00:21,460 --> 00:00:24,020
+I’ve added sound so you can follow the pulses in this
+
+10
+00:00:24,020 --> 00:00:24,360
+video.
+
+11
+00:00:24,920 --> 00:00:30,490
+[Synthesized vibration pattern]
+
+12
+00:00:31,420 --> 00:00:34,660
+For directions, I use a structured message.
+
+13
+00:00:34,660 --> 00:00:37,513
+Here the turn is to the left, in about a hundred and
+
+14
+00:00:37,513 --> 00:00:38,180
+fifty metres.
+
+15
+00:00:38,180 --> 00:00:40,320
+I marked it important and asked for a reply.
+
+16
+00:00:41,462 --> 00:00:42,562
+Listen to the opening.
+
+17
+00:00:42,562 --> 00:00:45,562
+A short pulse followed by a long one means left.
+
+18
+00:00:45,562 --> 00:00:47,562
+Two ticks tell me the distance range.
+
+19
+00:00:47,562 --> 00:00:49,402
+One sustained pulse asks me to confirm.
+
+20
+00:00:49,402 --> 00:00:51,002
+The whole sequence plays twice.
+
+21
+00:00:51,622 --> 00:00:56,382
+[Synthesized vibration pattern]
+
+22
+00:00:57,295 --> 00:01:00,735
+If I change just the direction, listen to what moves.
+
+23
+00:01:00,735 --> 00:01:03,095
+Right starts long, then short.
+
+24
+00:01:03,095 --> 00:01:05,595
+The distance, the request for a reply, and the
+
+25
+00:01:05,595 --> 00:01:06,815
+repetition stay the same.
+
+26
+00:01:07,295 --> 00:01:12,055
+[Synthesized vibration pattern]
+
+27
+00:01:12,962 --> 00:01:15,762
+People feel the same vibration differently.
+
+28
+00:01:15,762 --> 00:01:18,422
+In Studio I can change the strength, the pulse length,
+
+29
+00:01:18,422 --> 00:01:19,042
+or the gaps.
+
+30
+00:01:19,042 --> 00:01:21,562
+Device tells me which controls this phone can deliver.
+
+31
+00:01:23,170 --> 00:01:25,290
+Can someone read a message by touch?
+
+32
+00:01:25,290 --> 00:01:28,750
+In a blind round, the app hides the answer.
+
+33
+00:01:28,750 --> 00:01:31,090
+After the round, I can see which parts I recognised,
+
+34
+00:01:31,090 --> 00:01:33,490
+and how many complete messages I got right.
+
+35
+00:01:34,670 --> 00:01:37,010
+This demo shows the software working.
+
+36
+00:01:37,010 --> 00:01:39,190
+Physical recognition still needs a phone and a
+
+37
+00:01:39,190 --> 00:01:39,830
+listener.
+
+38
+00:01:39,830 --> 00:01:42,510
+Install the Android build, try the left and right
+
+39
+00:01:42,510 --> 00:01:44,870
+patterns, and see which one you can name with your
+
+40
+00:01:44,870 --> 00:01:45,670
+eyes closed.

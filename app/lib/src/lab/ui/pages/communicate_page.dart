@@ -18,6 +18,7 @@ import '../../domain/semantic.dart';
 import '../../domain/touch_profile.dart';
 import '../lab_widgets.dart';
 import '../sequence_view.dart';
+import 'write_panel.dart';
 
 /// Ready-made scenarios per domain.
 final Map<MessageDomain, List<(String, SemanticMessage)>> scenarios = {
@@ -128,26 +129,120 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final write = lab.composeMode == ComposeMode.write;
+    return PageBody(
+      children: [
+        // First, so the choice stays in view at any text size.
+        _ModeSwitch(lab: lab),
+        const SizedBox(height: HlSpace.lg),
+        _Intro(
+          kicker: write ? 'Write freely' : 'Structured message',
+          title: write
+              ? 'Write anything. Feel its rhythm.'
+              : lab.message.meaning,
+          lede: write
+              ? 'Any language, emoji or symbol becomes a precise pattern of '
+                    'short and long pulses.'
+              : 'Pick a direction or an alert. HapticLang shapes it into one '
+                    'shared touch grammar, tuned to you and to this phone.',
+        ),
+        const SizedBox(height: HlSpace.xl),
+        if (write) WritePanel(lab: lab) else _FieldsBody(lab: lab),
+      ],
+    );
+  }
+}
+
+/// Editorial page opening: small kicker, generous headline, calm lede.
+class _Intro extends StatelessWidget {
+  const _Intro({required this.kicker, required this.title, required this.lede});
+  final String kicker;
+  final String title;
+  final String lede;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final c = HlColors.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: HlSpace.md),
+        Text(
+          kicker,
+          style: t.labelLarge?.copyWith(
+            color: c.accent,
+            letterSpacing: 0.4,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: HlSpace.sm),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: t.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              letterSpacing: -0.5,
+              height: 1.15,
+            ),
+          ),
+        ),
+        const SizedBox(height: HlSpace.md),
+        Text(lede, style: t.bodyLarge?.copyWith(color: c.muted, height: 1.5)),
+      ],
+    );
+  }
+}
+
+/// Compact, prominent switch between free text and structured fields.
+class _ModeSwitch extends StatelessWidget {
+  const _ModeSwitch({required this.lab});
+  final LabController lab;
+
+  @override
+  Widget build(BuildContext context) => SegmentedButton<ComposeMode>(
+    showSelectedIcon: false,
+    segments: const [
+      ButtonSegment(
+        value: ComposeMode.write,
+        icon: Icon(Icons.edit_note),
+        label: Text('Write'),
+        tooltip: 'Write any text',
+      ),
+      ButtonSegment(
+        value: ComposeMode.fields,
+        icon: Icon(Icons.tune),
+        label: Text('Fields'),
+        tooltip: 'Directions and notifications',
+      ),
+    ],
+    selected: {lab.composeMode},
+    onSelectionChanged: (s) => lab.setComposeMode(s.first),
+  );
+}
+
+class _FieldsBody extends StatelessWidget {
+  const _FieldsBody({required this.lab});
+  final LabController lab;
+
+  @override
+  Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final m = lab.message;
     final domain = m.domain;
     final seq = lab.sequenceFor(m);
     final request = lab.requestFor(m);
     final machine = decodeSequence(seq);
-    final playing = lab.player.activeRequest?.sequence.message == m
+    final active = lab.player.activeRequest?.sequence;
+    final playing =
+        active != null && active.source == null && active.message == m
         ? lab.player.activeToken
         : null;
 
-    return PageBody(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(m.meaning, style: t.headlineSmall),
-        const SizedBox(height: HlSpace.xs),
-        const Muted(
-          'Choose what to say. HapticLang encodes it with one standard '
-          'tactile grammar, personalises it to you and adapts it to this '
-          'phone.',
-        ),
-        const SizedBox(height: HlSpace.lg),
         SegmentedButton<MessageDomain>(
           segments: [
             for (final d in MessageDomain.values)
@@ -188,12 +283,15 @@ class _Body extends StatelessWidget {
         Muted(lab.profile.environment.description),
         LabHeading(
           'Tactile sequence',
+          top: HlSpace.xxl,
           trailing: Text(
             '${seq.pulseCount} pulses · ${seconds(seq.totalMs)}',
             style: t.bodySmall?.copyWith(fontFeatures: tabularFigures),
           ),
         ),
-        SequenceView(sequence: seq, playToken: playing),
+        Stage(
+          child: SequenceView(sequence: seq, playToken: playing),
+        ),
         const SizedBox(height: HlSpace.lg),
         FeelButton(
           player: lab.player,
@@ -205,9 +303,9 @@ class _Body extends StatelessWidget {
           player: lab.player,
           onRetry: () => fireAndForget(lab.feel(m)),
         ),
-        const LabHeading('How it is built'),
+        const LabHeading('How it is built', top: HlSpace.xxl),
         _GrammarBreakdown(message: m),
-        const LabHeading('Decoding check'),
+        const LabHeading('Decoding check', top: HlSpace.xxl),
         Panel(
           child: switch (machine) {
             Decoded(:final message) => Row(
@@ -236,13 +334,13 @@ class _Body extends StatelessWidget {
             Undecodable(:final reason) => Text('Not decodable: $reason'),
           },
         ),
-        const LabHeading('On this phone'),
+        const LabHeading('On this phone', top: HlSpace.xxl),
         Panel(child: SupportTable(request: request)),
         if (request.fallbackReason case final why?) ...[
           const SizedBox(height: HlSpace.sm),
           Muted(why),
         ],
-        const LabHeading('Structured input'),
+        const LabHeading('Structured input', top: HlSpace.xxl),
         _JsonPanel(lab: lab),
       ],
     );

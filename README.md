@@ -1,12 +1,18 @@
 # HapticLang
 
-HapticLang turns navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
+HapticLang turns typed text, navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
 
-[Watch the 42-second emulator walkthrough](design/review/expanded/visual-walkthrough.mp4) · [Mobile screenshots](design/review/expanded/README.md) · [Demo script](design/DEMO_SCRIPT.md)
+[Narrated demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) · [Text rhythm screenshot](design/demo/write.png)
 
-## Try a message
+## Write a rhythm
 
-On the **Compose** tab, open the JSON editor and paste this example.
+Open **Compose** and choose **Write**. Type a capital **A** and play it. The bar shows eight pulses for its UTF-8 byte, `01000001`. The second and eighth pulses are long. Change the letter to **B** and watch the long pulse move from the last position to the seventh.
+
+You can type other scripts and emoji. One character can take several bytes. A draft holds up to 160 UTF-8 bytes, with at most four bytes in each playable part. Pulse length and spacing follow your touch profile. This mode spells the text literally. For a shorter rhythm that communicates the meaning of a turn or notification, use **Fields**.
+
+## Try a structured message
+
+On the **Compose** tab, choose **Fields** and open the JSON editor and paste this example.
 
 ```json
 {"version":2,"domain":"navigation","direction":"left","distance_m":150,"urgency":"important","confirmation":"ask"}

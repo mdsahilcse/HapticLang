@@ -256,11 +256,38 @@ final class HapticSequence {
     this.message,
     this.profile,
     this.timing,
-    List<HapticSegment> s,
-  ) : segments = List.unmodifiable(s),
-      totalMs = s.fold(0, (sum, x) => sum + x.durationMs);
+    List<HapticSegment> s, {
+    this.source,
+  }) : segments = List.unmodifiable(s),
+       totalMs = s.fold(0, (sum, x) => sum + x.durationMs);
 
+  /// A sequence built outside the semantic grammar (e.g. written text).
+  /// [context] is only carried along for the device adapter; [source]
+  /// identifies what the rhythm encodes. Bounds are checked.
+  factory HapticSequence.custom({
+    required SemanticMessage context,
+    required TouchProfile profile,
+    required SignalTiming timing,
+    required List<HapticSegment> segments,
+    required String source,
+  }) {
+    final seq = HapticSequence._(
+      context,
+      profile,
+      timing,
+      segments,
+      source: source,
+    );
+    checkBounds(seq);
+    return seq;
+  }
+
+  /// Semantic message for grammar sequences; a context placeholder when
+  /// [source] is set.
   final SemanticMessage message;
+
+  /// Non-null for sequences that do not encode [message] (written text).
+  final String? source;
   final TouchProfile profile;
   final SignalTiming timing;
   final List<HapticSegment> segments;
@@ -293,12 +320,7 @@ HapticSequence encodeMessage(SemanticMessage message, TouchProfile profile) {
   final urgencyLevel = Vocabulary.urgencyLevel(message.urgency);
   final segments = <HapticSegment>[];
 
-  double texture(double base) {
-    // Blend the pattern texture with the user's bias, keeping the pattern's
-    // own contrast between smooth and crisp groups.
-    final t = base * 0.7 + profile.textureBias * 0.3;
-    return t < 0 ? 0 : (t > 1 ? 1 : t);
-  }
+  double texture(double base) => blendTexture(base, profile);
 
   void gap(int ms, GroupRole? role, int rep) {
     if (segments.isEmpty) return;
@@ -351,6 +373,13 @@ HapticSequence encodeMessage(SemanticMessage message, TouchProfile profile) {
   return seq;
 }
 
+/// Blends a pattern texture with the user's bias, keeping the pattern's own
+/// contrast between smooth and crisp pulses. Result is clamped to 0..1.
+double blendTexture(double base, TouchProfile profile) {
+  final t = base * 0.7 + profile.textureBias * 0.3;
+  return t < 0 ? 0 : (t > 1 ? 1 : t);
+}
+
 void checkBounds(HapticSequence seq) {
   if (seq.segments.isEmpty || !seq.segments.first.on || !seq.segments.last.on) {
     throw StateError('A sequence must start and end with a pulse.');
@@ -390,13 +419,12 @@ HapticSequence encodeTacton(
       );
     }
     final p = pulses[i];
-    final t = p.texture * 0.7 + profile.textureBias * 0.3;
     segments.add(
       HapticSegment(
         on: true,
         durationMs: timing.durationOf(p.cls),
         strength: profile.strengthFor(p.level),
-        texture: t < 0 ? 0 : (t > 1 ? 1 : t),
+        texture: blendTexture(p.texture, profile),
         cls: p.cls,
         role: role,
       ),

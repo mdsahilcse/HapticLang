@@ -14,8 +14,18 @@ import '../domain/grammar.dart';
 import '../domain/machine_decoder.dart';
 import '../domain/semantic.dart';
 import '../domain/sequence_adapter.dart';
+import '../domain/text_rhythm.dart';
 import '../domain/touch_profile.dart';
 import 'sequence_player.dart';
+
+/// How Compose builds a message: free text or structured fields.
+enum ComposeMode {
+  write('Write'),
+  fields('Fields');
+
+  const ComposeMode(this.label);
+  final String label;
+}
 
 class LabController extends ChangeNotifier {
   LabController({
@@ -110,6 +120,73 @@ class LabController extends ChangeNotifier {
 
   Future<PresentationOutcome> feelSequence(HapticSequence seq) =>
       player.present(adaptSequence(seq, capabilities));
+
+  // ── Write (free text) ──────────────────────────────────────────────────
+
+  ComposeMode _mode = ComposeMode.fields;
+  String _text = '';
+  int _part = 0;
+  TextRhythm? _rhythm;
+  TouchProfile? _rhythmProfile;
+
+  ComposeMode get composeMode => _mode;
+  String get text => _text;
+
+  /// Selected part of [textRhythm], always in range (0 when empty).
+  int get textPart => _part;
+
+  /// Rhythm of the current text for the live profile (cached).
+  TextRhythm get textRhythm {
+    final cached = _rhythm;
+    if (cached != null && cached.text == _text && _rhythmProfile == _profile) {
+      return cached;
+    }
+    _rhythmProfile = _profile;
+    final fresh = encodeText(_text, _profile);
+    _rhythm = fresh;
+    return fresh;
+  }
+
+  /// True while a written-text part is playing.
+  bool get playingText =>
+      player.activeRequest?.sequence.source?.startsWith('text:') ?? false;
+
+  void setComposeMode(ComposeMode m) {
+    if (m == _mode) return;
+    player.stop();
+    _mode = m;
+    notifyListeners();
+  }
+
+  /// Replaces the text. A part that is playing stops, because its timeline
+  /// no longer matches what is on screen.
+  void setText(String value) {
+    final next = clampUtf8(value);
+    if (next == _text) return;
+    if (playingText) player.stop();
+    _text = next;
+    final parts = textRhythm.parts.length;
+    if (_part >= parts) _part = parts == 0 ? 0 : parts - 1;
+    notifyListeners();
+  }
+
+  void setTextPart(int i) {
+    final parts = textRhythm.parts.length;
+    if (parts == 0) return;
+    final next = i.clamp(0, parts - 1);
+    if (next == _part) return;
+    if (playingText) player.stop();
+    _part = next;
+    notifyListeners();
+  }
+
+  /// Plays the selected part through the same adapter and player as
+  /// structured messages (profile, fallback and interruption included).
+  Future<PresentationOutcome> feelTextPart() {
+    final rhythm = textRhythm;
+    if (rhythm.isEmpty) return Future.value(PresentationOutcome.failed);
+    return feelSequence(rhythm.parts[_part].sequence);
+  }
 
   // ── Profile ────────────────────────────────────────────────────────────
 
