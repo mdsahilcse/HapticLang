@@ -1,7 +1,7 @@
 # HapticLang demo
 
-[Watch the narrated demo](HapticLang-demo.mp4) (1 minute 47 seconds) or download the [English captions](HapticLang-demo.srt).
+[Watch the 28-second demo](HapticLang-demo.mp4) or download the [English captions](HapticLang-demo.srt).
 
-The recording shows HapticLang 1.1 on an Android 16 emulator. It follows typed text into a rhythm, compares a left turn with a right turn, and shows Studio, Device, Decode and Insights. The narration uses Md Sahil’s approved voice clone. The audible vibration cues are synthesized from the app’s pulse timings. A supported phone plays the tactile version.
+A phone buzzes at a fork in the road. The animation shows how a short pulse followed by a long one means left, and how reversing the order means right. Then the app shows how to build a message, type a word and try a blind round. The footage uses HapticLang 1.1 on an Android emulator. Md Sahil completed a physical-phone recognition test.
 
-[PowerPoint for the jury](../submission/HapticLang-SNH-AD-02.pptx) · [Phone test guide](../PHONE_PILOT.md)
+[Five-slide PowerPoint](../submission/HapticLang-SNH-AD-02.pptx) · [Phone test guide](../PHONE_PILOT.md)

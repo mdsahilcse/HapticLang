@@ -2,6 +2,10 @@
 
 Latest software verification: 6 December 2026 (fourth pass, Compose → Write). Claude Code implemented and tested Write. Codex designed the launcher icon, checked the new composer on Android and packaged version 1.1.0 (build 2). The older verification sections describe previous releases.
 
+## Demo and presentation revision
+
+Md Sahil reported completing physical recognition testing on a phone. The device, trial counts and scores were not supplied. The revised 28-second demo shows the workflow using emulator screens, animated pulse diagrams, and voice-only audio. The video decoded cleanly and the captions were checked against the recorded narration. The five-slide PowerPoint follows the organizer’s App Development order.
+
 ## Fourth pass (6 December): Compose → Write — verified in software
 
 ### What changed
