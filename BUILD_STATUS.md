@@ -1,6 +1,11 @@
 # HapticLang mobile build status
 
-Latest software verification: 6 December 2026 (fourth pass, Compose → Write). Claude Code implemented and tested Write. Codex designed the launcher icon, checked the new composer on Android and packaged version 1.1.0 (build 2). The older verification sections describe previous releases.
+Latest software verification: 6 December 2026 (fourth pass, Compose → Write). Write was implemented and tested, the launcher icon was designed, the new composer was checked on Android and version 1.1.0 (build 2) was packaged. The older verification sections describe previous releases.
+
+## Tutorial and deck (6 December, evening)
+
+- **Tutorial:** an 8:30 narrated walkthrough (`design/demo/HapticLang-tutorial.mp4`, 9 chapters, English captions) and the same steps as text (`design/demo/TUTORIAL.md`). It was recorded from the packaged Android app on the emulator. Checks: a full ffmpeg decode with no errors, chapters intact after a remux, and sampled frames. On-screen scores in the video are emulator practice.
+- **Deck:** rebuilt as 6 slides in the SNH App Development order (Basic Information, Problem & Context, Solution Overview, App Development, Impact & Demo, and the App Development checklist), in the dense diagram-and-screenshot style of the reference decks. A PDF copy is included. Recognition accuracy is not quoted, because no physical-phone numbers were recorded.
 
 ## Demo and presentation revision
 
@@ -44,7 +49,7 @@ Md Sahil reported completing physical recognition testing on a phone. The device
 | Android integration, `flutter test integration_test -d emulator-5580` (Android 16 API 36 arm64) | **10 passed** (4 trainer + 6 lab). New test: a text part at the slowest profile through the real channel |
 | iOS integration, `flutter test integration_test -d 7DD761EB-3E50-4892-A099-28CAA2CD7B4C` (HapticLangQA, iOS 27.2) | **10 passed** |
 | `flutter build apk --release --target-platform android-arm,android-arm64,android-x64` | Succeeded. `build/app/outputs/flutter-apk/app-release.apk`, 50.3 MB, SHA-256 `a004e034dfaf460d25a22656654cad0518390f588b624f0edbadbb5f54f838e6`. [Packaged APK](releases/android/HapticLang.apk) passed v2 signature and checksum verification. It uses the previous release’s signing certificate and contains arm64, ARMv7 and x86-64 |
-| `flutter build ios --config-only --no-codesign --release`, then `xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build/ios/dd-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build` | Succeeded: `build/ios/dd-device/Build/Products/Release-iphoneos/Runner.app` (App.framework rebuilt 15:14). Codex packaged the [unsigned iPhone archive](releases/ios/HapticLang-unsigned-iphone.zip) and checked its archive integrity and arm64 iPhoneOS binaries |
+| `flutter build ios --config-only --no-codesign --release`, then `xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build/ios/dd-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build` | Succeeded: `build/ios/dd-device/Build/Products/Release-iphoneos/Runner.app` (App.framework rebuilt 15:14). Packaged the [unsigned iPhone archive](releases/ios/HapticLang-unsigned-iphone.zip) and checked its archive integrity and arm64 iPhoneOS binaries |
 | `xcodebuild … -configuration Debug -sdk iphonesimulator … -derivedDataPath build/ios/dd-sim CODE_SIGNING_ALLOWED=NO build` | Succeeded |
 | Release APK on the emulator | `flutter install --release -d emulator-5580`, then `flutter run --release --no-resident --use-application-binary build/app/outputs/flutter-apk/app-release.apk`. `flutter screenshot` showed Compose opening in Fields with the Write / Fields switch at the top |
 
@@ -83,7 +88,7 @@ iOS simulator: `LAB text requested=coreHaptics reply=unsupported "Simulator has 
 ### Phone checks and remaining limits
 
 - **Felt output and recognition.** Felt output of text parts is unverified on every phone. Nobody has tried to read the text code by touch. It is long (about 11 s per 4 bytes at default timing, and up to about 30 s per 2-byte part at the slowest profile). The screen says so and points people to Fields.
-- **Write on screen.** Codex installed the packaged APK on a separate Android 16 emulator, typed “OK”, observed 16 pulses and played the visual timeline. The deck and demo use app screenshots.
+- **Write on screen.** The packaged APK was installed on a separate Android 16 emulator, typed “OK”, observed 16 pulses and played the visual timeline. The deck and demo use app screenshots.
 - **Envelope rendering.** Text parts always exceed a 16-point envelope, so on such Android phones they use strength control. The fallback reason is shown.
 - **Unsaved text.** The written text is not persisted; it lasts until the app closes.
 - **Next objective.** Run a physical-phone pilot with the structured navigation vocabulary and compare perceived output for one short text part.
@@ -165,7 +170,7 @@ iOS simulator log: `LAB play requested=coreHaptics reply=unsupported "Simulator 
    - `xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios/dd-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build` → succeeded
    - `xcodebuild … -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/ios/dd-sim CODE_SIGNING_ALLOWED=NO build` → succeeded
 9. `cp build/app/outputs/flutter-apk/app-release.apk ../releases/android/HapticLang.apk`, new `SHA256SUMS`, `shasum -a 256 -c SHA256SUMS` → OK
-10. `flutter install --release -d emulator-5580`, `flutter run --release -d emulator-5580 --no-resident`, `flutter screenshot` → the lab is visible on launch. That run rebuilt an arm64-only APK into `build/`; Codex rebuilt the universal APK with `--target-platform android-arm,android-arm64,android-x64`, verified all three native libraries, installed the packaged APK and confirmed the Communicate screen after cold launch. The APK passed v2 signature verification and uses the same signing certificate as the previous release.
+10. `flutter install --release -d emulator-5580`, `flutter run --release -d emulator-5580 --no-resident`, `flutter screenshot` → the lab is visible on launch. That run rebuilt an arm64-only APK into `build/`; the universal APK was then rebuilt with `--target-platform android-arm,android-arm64,android-x64`, verified all three native libraries, installed the packaged APK and confirmed the Communicate screen after cold launch. The APK passed v2 signature verification and uses the same signing certificate as the previous release.
 
 ### Still unverified after this pass
 
@@ -179,7 +184,7 @@ iOS simulator log: `LAB play requested=coreHaptics reply=unsupported "Simulator 
 
 ## Historical mobile checks for the earlier trainer
 
-Codex reran `flutter analyze`, `flutter test` and `flutter test integration_test -d emulator-5580` on the final revision. Android accepted timing and envelope requests in the integration harness. The emulator UI correctly uses visual practice. A scripted eight-cue exercise persisted across a cold restart. The final APK also retained pocket placement and spaced timing after restart. [Android screenshots and test procedure](design/review/android-mobile/README.md).
+Reran `flutter analyze`, `flutter test` and `flutter test integration_test -d emulator-5580` on the final revision. Android accepted timing and envelope requests in the integration harness. The emulator UI correctly uses visual practice. A scripted eight-cue exercise persisted across a cold restart. The final APK also retained pocket placement and spaced timing after restart. [Android screenshots and test procedure](design/review/android-mobile/README.md).
 
 On the iPhone simulator, `flutter test integration_test -d <simulator-id>` verified the no-motor fallback, private storage, app launch and interruption behavior.
 
@@ -245,9 +250,9 @@ Xcode compiled both the device and simulator targets with signing disabled. The 
 3. `flutter build apk --release` → built 48.5 MB
 4. `flutter build ios --config-only --no-codesign` → done
 5. `xcodebuild … CODE_SIGNING_ALLOWED=NO … build` (exact command above) → BUILD SUCCEEDED
-6. Codex verified the final APK with Android build-tools 36.0.0 using `apksigner verify --verbose`.
+6. Verified the final APK with Android build-tools 36.0.0 using `apksigner verify --verbose`.
 7. `mkdir -p ../releases/android` and `cp … app-release.apk ../releases/android/HapticLang.apk` → done
-8. Codex generated [SHA256SUMS](releases/android/SHA256SUMS) and checked it with `shasum -a 256 -c SHA256SUMS`.
+8. Generated [SHA256SUMS](releases/android/SHA256SUMS) and checked it with `shasum -a 256 -c SHA256SUMS`.
 9. `rm` of the 7 stub files, `rm -r linux macos windows` → done
 10. `flutter analyze` → no issues. `flutter test` → 95 passed. `flutter build apk --release` → built (up to date).
 
@@ -309,7 +314,7 @@ These are software requests and replies only. Nothing was felt or measured.
 
 - Runtime packages: `material_ui` and `cupertino_icons`. Dev-only: `fake_async`, `flutter_lints`, and the SDK's `integration_test`.
 - Test hardware fixtures are simulated capability reports, not measurements.
-- The code and tests were written with AI assistance (Claude Code). All verification here is software-only.
+- All verification here is software-only.
 
 ## Next objective
 

@@ -1,0 +1,755 @@
+1
+00:00:00,120 --> 00:00:02,800
+A buzz can tell you which way to turn.
+
+2
+00:00:02,800 --> 00:00:06,430
+In Haptic Lang, a short buzz followed by a long one means left.
+
+3
+00:00:06,870 --> 00:00:10,330
+A long buzz followed by a short one means right.
+
+4
+00:00:10,330 --> 00:00:13,490
+Let's make a message, feel it, and see how much we can read without
+
+5
+00:00:13,490 --> 00:00:13,900
+looking.
+
+6
+00:00:14,287 --> 00:00:15,767
+Start on Compose.
+
+7
+00:00:15,767 --> 00:00:17,617
+Fields is for directions and alerts.
+
+8
+00:00:17,617 --> 00:00:20,357
+Write turns the text you type into a rhythm.
+
+9
+00:00:20,703 --> 00:00:22,923
+I'll show you the screens on an Android emulator.
+
+10
+00:00:22,923 --> 00:00:25,903
+When it says Preview, watch the bars on screen.
+
+11
+00:00:25,903 --> 00:00:28,773
+On a phone that can vibrate, use Feel.
+
+12
+00:00:29,245 --> 00:00:33,465
+Choose Navigation and tap Turn left in one hundred fifty metres.
+
+13
+00:00:33,465 --> 00:00:35,165
+That's a sample you can change.
+
+14
+00:00:35,165 --> 00:00:37,445
+Pick left, right, straight or U-turn.
+
+15
+00:00:37,445 --> 00:00:39,535
+Use the distance buttons or slide to a number.
+
+16
+00:00:39,912 --> 00:00:42,232
+The buzz tells you the distance range.
+
+17
+00:00:42,232 --> 00:00:44,762
+Here, two little ticks mean fifty to two hundred metres.
+
+18
+00:00:45,245 --> 00:00:47,945
+Pick Routine and the message plays once.
+
+19
+00:00:47,945 --> 00:00:49,805
+Important plays it twice.
+
+20
+00:00:49,805 --> 00:00:53,465
+Critical adds three quick ticks up front, then plays the message
+
+21
+00:00:53,465 --> 00:00:53,935
+twice.
+
+22
+00:00:54,370 --> 00:00:59,510
+Confirmation can ask for a reply, mark a reply as confirmed or
+
+23
+00:00:59,510 --> 00:01:01,110
+rejected, or leave it out.
+
+24
+00:01:01,110 --> 00:01:04,200
+Here, one long held buzz means please confirm.
+
+25
+00:01:04,703 --> 00:01:06,943
+Choose where you'll carry the phone.
+
+26
+00:01:06,943 --> 00:01:11,283
+In hand, on a desk, in your pocket, or walking or in transit.
+
+27
+00:01:11,283 --> 00:01:13,113
+A pocket can make a buzz harder to feel.
+
+28
+00:01:13,537 --> 00:01:17,537
+The pocket setting adds more strength, time and space between pulses
+
+29
+00:01:17,537 --> 00:01:19,317
+where the phone supports it.
+
+30
+00:01:19,317 --> 00:01:20,907
+The message still means the same thing.
+
+31
+00:01:21,328 --> 00:01:24,628
+Scroll to Tactile sequence and play it.
+
+32
+00:01:24,628 --> 00:01:28,968
+Wider bars last longer, taller bars ask for more strength, and the
+
+33
+00:01:28,968 --> 00:01:30,078
+shade shows the texture.
+
+34
+00:01:30,537 --> 00:01:33,037
+The moving line shows where you are.
+
+35
+00:01:33,037 --> 00:01:34,057
+Tap Stop any time.
+
+36
+00:01:34,057 --> 00:01:37,287
+Under How it is built, you can check each piece of the pattern.
+
+37
+00:01:37,745 --> 00:01:41,785
+The decoding check shows what the app can read back from the pulse
+
+38
+00:01:41,785 --> 00:01:42,575
+and pause lengths.
+
+39
+00:01:43,120 --> 00:01:46,700
+It already knows whether you're sending a direction or an alert, and
+
+40
+00:01:46,700 --> 00:01:48,520
+what timing profile you're using.
+
+41
+00:01:48,520 --> 00:01:51,660
+On this phone shows what your phone can play and what it will show on
+
+42
+00:01:51,660 --> 00:01:51,970
+screen.
+
+43
+00:01:53,210 --> 00:01:55,050
+Switch to Notification.
+
+44
+00:01:55,050 --> 00:01:58,910
+Try a new message, a call, a calendar event or an alarm.
+
+45
+00:01:58,910 --> 00:02:01,020
+The first pulses tell you which kind it is.
+
+46
+00:02:01,370 --> 00:02:03,706
+The ticks now mean how many.
+
+47
+00:02:03,706 --> 00:02:06,630
+One, two to five, or six or more.
+
+48
+00:02:06,630 --> 00:02:09,340
+The urgency and reply choices still work the same way.
+
+49
+00:02:09,745 --> 00:02:13,805
+If you'd rather enter the fields as code, scroll to Structured input.
+
+50
+00:02:13,805 --> 00:02:17,175
+Tap Edit JSON, paste or change the message, and tap Use message.
+
+51
+00:02:17,578 --> 00:02:19,958
+It checks the format before opening it.
+
+52
+00:02:19,958 --> 00:02:21,928
+Use Copy to put the message on your clipboard.
+
+53
+00:02:22,827 --> 00:02:25,027
+Go back to the top of Compose and choose Write.
+
+54
+00:02:25,027 --> 00:02:26,987
+Type Hi, paste text, or tap a sample.
+
+55
+00:02:26,987 --> 00:02:28,747
+Other languages and emoji work too.
+
+56
+00:02:28,747 --> 00:02:30,257
+Tap the X to clear your draft.
+
+57
+00:02:30,620 --> 00:02:34,640
+The counter shows how much room you have left, up to one hundred
+
+58
+00:02:34,640 --> 00:02:35,760
+sixty bytes.
+
+59
+00:02:35,760 --> 00:02:37,850
+Emoji often take more space than a letter.
+
+60
+00:02:38,245 --> 00:02:40,925
+Play the rhythm or preview it.
+
+61
+00:02:40,925 --> 00:02:43,485
+Long text is split into small parts.
+
+62
+00:02:43,485 --> 00:02:46,115
+Tap the arrows to choose a part, then press play again.
+
+63
+00:02:46,703 --> 00:02:50,583
+If you change the text, move to another part, or switch to Fields,
+
+64
+00:02:50,583 --> 00:02:51,883
+the current playback stops.
+
+65
+00:02:51,883 --> 00:02:54,153
+Keep a copy somewhere else if you want to save the draft.
+
+66
+00:02:54,578 --> 00:02:56,818
+Open How text becomes touch.
+
+67
+00:02:56,818 --> 00:03:00,392
+Your phone first writes the text as bytes, which are groups of eight
+
+68
+00:03:00,392 --> 00:03:02,078
+zeroes or ones.
+
+69
+00:03:02,078 --> 00:03:03,858
+A zero gets a short pulse.
+
+70
+00:03:03,858 --> 00:03:05,318
+A one gets a long one.
+
+71
+00:03:05,318 --> 00:03:07,648
+Longer pauses tell you where the next byte starts.
+
+72
+00:03:08,162 --> 00:03:11,562
+The app checks that it can get your exact text back.
+
+73
+00:03:11,562 --> 00:03:14,312
+For a quick direction or alert, I'd stick with Fields.
+
+74
+00:03:14,787 --> 00:03:18,367
+In Studio, you're working with the last message from Fields.
+
+75
+00:03:18,367 --> 00:03:20,907
+The sliders change how the shared rhythm feels.
+
+76
+00:03:20,907 --> 00:03:23,617
+Comfortable strength is how strong the clearest buzz should be.
+
+77
+00:03:23,995 --> 00:03:27,815
+Weakest felt strength is the quietest one you can notice.
+
+78
+00:03:27,815 --> 00:03:30,145
+A phone with a fixed strength still plays the timing.
+
+79
+00:03:30,990 --> 00:03:33,850
+Pulse length changes how long each buzz lasts.
+
+80
+00:03:33,850 --> 00:03:36,810
+Short and long contrast makes those two easier to tell apart.
+
+81
+00:03:36,810 --> 00:03:38,280
+Gap length changes the pauses.
+
+82
+00:03:39,037 --> 00:03:42,877
+Smooth to crisp changes the texture on phones that support it.
+
+83
+00:03:42,877 --> 00:03:44,337
+Try one slider at a time.
+
+84
+00:03:44,337 --> 00:03:46,607
+Resulting timing shows the new lengths in milliseconds.
+
+85
+00:03:47,287 --> 00:03:49,147
+Try the edited version.
+
+86
+00:03:49,147 --> 00:03:51,367
+Then play the saved version to compare.
+
+87
+00:03:51,367 --> 00:03:53,417
+Try the environment setting here too.
+
+88
+00:03:53,870 --> 00:03:57,330
+When it feels right, tap Save to my profile.
+
+89
+00:03:57,330 --> 00:03:59,490
+Discard puts the saved values back.
+
+90
+00:03:59,490 --> 00:04:02,460
+Once you save, the same settings apply to your other messages.
+
+91
+00:04:02,953 --> 00:04:05,393
+Open a section under Vocabulary.
+
+92
+00:04:05,393 --> 00:04:09,293
+Play just Left, or just one distance, urgency or reply pattern.
+
+93
+00:04:09,293 --> 00:04:12,143
+Switch to Notification in Fields to practise its vocabulary.
+
+94
+00:04:12,620 --> 00:04:17,580
+To take a complete pattern out of the app, tap Copy pattern as JSON.
+
+95
+00:04:17,580 --> 00:04:21,175
+It includes the fields, the current profile and every pulse and
+
+96
+00:04:21,175 --> 00:04:21,450
+pause.
+
+97
+00:04:21,912 --> 00:04:25,332
+Tap the little vibration icon to open Device.
+
+98
+00:04:25,332 --> 00:04:28,712
+It checks for a motor, strength control and texture controls.
+
+99
+00:04:28,712 --> 00:04:32,312
+A supported Android can change frequency, meaning how fast the motor
+
+100
+00:04:32,312 --> 00:04:32,922
+vibrates.
+
+101
+00:04:33,287 --> 00:04:37,047
+A supported iPhone changes how sharp a buzz feels.
+
+102
+00:04:37,047 --> 00:04:38,617
+Some phones can only play the rhythm.
+
+103
+00:04:39,882 --> 00:04:43,262
+Scroll to Adaptation of the current message to see what will play as
+
+104
+00:04:43,262 --> 00:04:45,422
+requested and what gets simplified.
+
+105
+00:04:45,422 --> 00:04:47,972
+A long pattern can run out of room for texture control.
+
+106
+00:04:48,370 --> 00:04:51,610
+The phone can still play it with strength control or timing when
+
+107
+00:04:51,610 --> 00:04:52,450
+available.
+
+108
+00:04:52,450 --> 00:04:55,850
+You can also see the last reply from the phone after playback.
+
+109
+00:04:55,850 --> 00:04:57,140
+Tap Check again to refresh.
+
+110
+00:04:57,703 --> 00:05:01,703
+Open Calibrate and hold a real phone the way you'll normally use it.
+
+111
+00:05:01,703 --> 00:05:03,323
+Tap Start calibration.
+
+112
+00:05:03,323 --> 00:05:06,503
+If it can change strength, play a pulse and tap Nothing yet until you
+
+113
+00:05:06,503 --> 00:05:07,143
+feel one.
+
+114
+00:05:07,143 --> 00:05:08,133
+Then tap I felt it.
+
+115
+00:05:08,453 --> 00:05:11,113
+Next, try a clear and comfortable strength.
+
+116
+00:05:11,113 --> 00:05:15,133
+With a fixed-strength motor, the app moves straight to the timing
+
+117
+00:05:15,133 --> 00:05:15,523
+questions.
+
+118
+00:05:16,120 --> 00:05:19,240
+Now play each pulse and decide if it's short or long.
+
+119
+00:05:19,240 --> 00:05:20,160
+You can play it again.
+
+120
+00:05:20,160 --> 00:05:21,080
+There are six tries.
+
+121
+00:05:21,080 --> 00:05:24,440
+Next, count two or three quick ticks, for six more tries.
+
+122
+00:05:24,440 --> 00:05:27,070
+A mix-up helps the app learn what it needs to space out.
+
+123
+00:05:27,370 --> 00:05:31,190
+Pick where you carry the phone and tap Apply to my profile.
+
+124
+00:05:31,190 --> 00:05:33,230
+Read the summary to see what changed.
+
+125
+00:05:33,230 --> 00:05:36,390
+You can calibrate again any time or tap Reset to defaults from the
+
+126
+00:05:36,390 --> 00:05:37,540
+first screen to start over.
+
+127
+00:05:37,953 --> 00:05:42,823
+In Decode, pick Navigation or Notification, and choose four, eight or
+
+128
+00:05:42,823 --> 00:05:44,013
+twelve messages.
+
+129
+00:05:44,013 --> 00:05:46,083
+Keep the same profile and placement for the round.
+
+130
+00:05:46,453 --> 00:05:50,253
+A phone can play the real vibration with the answer hidden.
+
+131
+00:05:50,253 --> 00:05:52,753
+On an emulator, watch the rhythm instead.
+
+132
+00:05:52,753 --> 00:05:55,363
+The app labels those results as on screen.
+
+133
+00:05:55,745 --> 00:05:58,985
+Tap Start blind session, then Play message.
+
+134
+00:05:58,985 --> 00:06:00,445
+Wait until it finishes.
+
+135
+00:06:00,445 --> 00:06:02,645
+If you need another go, tap Play again.
+
+136
+00:06:02,645 --> 00:06:03,715
+Pick all four answers.
+
+137
+00:06:04,162 --> 00:06:08,082
+In Navigation, that's direction, distance, urgency and confirmation.
+
+138
+00:06:08,082 --> 00:06:11,472
+In Notification, it's type, count, urgency and confirmation.
+
+139
+00:06:12,245 --> 00:06:13,605
+Tap Check answer.
+
+140
+00:06:13,605 --> 00:06:16,865
+The app shows which parts you got right and what it actually played.
+
+141
+00:06:16,865 --> 00:06:19,315
+Tap Next message to go on or End if you need to stop.
+
+142
+00:06:19,620 --> 00:06:24,220
+If vibration becomes unavailable, start a fresh round so the results
+
+143
+00:06:24,220 --> 00:06:25,670
+describe one kind of playback.
+
+144
+00:06:26,680 --> 00:06:30,000
+Finish the round to see how many messages you got completely right
+
+145
+00:06:30,000 --> 00:06:32,280
+and how long you took on average.
+
+146
+00:06:32,280 --> 00:06:35,190
+A whole message is only right if all four fields match.
+
+147
+00:06:35,537 --> 00:06:40,297
+Start a new session to try again, or open Insights to see which parts
+
+148
+00:06:40,297 --> 00:06:41,047
+gave you trouble.
+
+149
+00:06:41,993 --> 00:06:43,933
+Insights shows your latest round.
+
+150
+00:06:43,933 --> 00:06:46,823
+You get one score for whole messages, and one for each field.
+
+151
+00:06:47,162 --> 00:06:51,782
+Most common mix-ups tells you which answer you picked instead.
+
+152
+00:06:51,782 --> 00:06:55,282
+If the app suggests something like wider gaps, press Apply to save it
+
+153
+00:06:55,282 --> 00:06:55,892
+to your profile.
+
+154
+00:06:56,328 --> 00:06:59,808
+Try another round after you change the profile.
+
+155
+00:06:59,808 --> 00:07:03,508
+Before versus after compares rounds in the same message type and
+
+156
+00:07:03,508 --> 00:07:04,708
+playback mode.
+
+157
+00:07:04,708 --> 00:07:07,788
+Do a few rounds before deciding if your adjustment helped.
+
+158
+00:07:07,788 --> 00:07:09,438
+One small round can swing a lot.
+
+159
+00:07:09,787 --> 00:07:13,967
+Scroll down to History to see past sessions, or tap Copy CSV to take
+
+160
+00:07:13,967 --> 00:07:15,727
+your results into a spreadsheet.
+
+161
+00:07:15,727 --> 00:07:17,937
+You can clear all Decode sessions here too.
+
+162
+00:07:18,328 --> 00:07:20,988
+You'll see a confirmation first.
+
+163
+00:07:20,988 --> 00:07:24,228
+The app works offline, and its profiles and results live on the
+
+164
+00:07:24,228 --> 00:07:24,478
+phone.
+
+165
+00:07:24,828 --> 00:07:28,868
+If four fields feel like a lot, tap the three-dot menu and open
+
+166
+00:07:28,868 --> 00:07:30,088
+Four-cue trainer.
+
+167
+00:07:30,088 --> 00:07:32,008
+It's an earlier, simpler exercise.
+
+168
+00:07:32,008 --> 00:07:34,618
+This one asks only which way to turn and how soon to do it.
+
+169
+00:07:34,953 --> 00:07:38,313
+On Practice, choose left or right and soon or now.
+
+170
+00:07:38,313 --> 00:07:40,933
+You can also play each of the four cues by itself.
+
+171
+00:07:40,933 --> 00:07:43,733
+The start tells you the direction, and the ending gives you one tap
+
+172
+00:07:43,733 --> 00:07:44,943
+for soon or two for now.
+
+173
+00:07:45,328 --> 00:07:48,648
+Open Test and use Check comfort before you start.
+
+174
+00:07:48,648 --> 00:07:49,968
+The trainer plays eight cues.
+
+175
+00:07:49,968 --> 00:07:52,658
+For each one, answer which direction and how soon.
+
+176
+00:07:53,078 --> 00:07:56,858
+If playback stops before you can answer, the trainer gives you a
+
+177
+00:07:56,858 --> 00:07:57,838
+replacement.
+
+178
+00:07:57,838 --> 00:07:59,108
+You can end the test early.
+
+179
+00:07:59,495 --> 00:08:02,875
+History shows how many directions and timings you got right, plus
+
+180
+00:08:02,875 --> 00:08:03,575
+your mix-ups.
+
+181
+00:08:03,575 --> 00:08:06,505
+Vibration tests and on-screen practice have separate sections.
+
+182
+00:08:06,953 --> 00:08:10,953
+History can suggest a different spacing or send you back to the right
+
+183
+00:08:10,953 --> 00:08:11,703
+part of Practice.
+
+184
+00:08:12,120 --> 00:08:15,940
+In the trainer's Settings, play the comfort check, choose hand or
+
+185
+00:08:15,940 --> 00:08:18,820
+pocket, and try standard or spaced pulses.
+
+186
+00:08:18,820 --> 00:08:21,060
+Change strength if the motor supports it.
+
+187
+00:08:21,060 --> 00:08:23,210
+Device details tells you what the trainer can use.
+
+188
+00:08:23,620 --> 00:08:26,700
+You can copy or clear the trainer results here.
+
+189
+00:08:26,700 --> 00:08:29,130
+Then go back to Compose to build another message.

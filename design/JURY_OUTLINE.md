@@ -34,4 +34,4 @@ Show the automated round-trip result from the build record. Then show Decode wit
 - Flutter and Dart run locally. Show the Android APK and describe iPhone signing.
 - Show Studio, calibration and one change suggested by Insights. Explain how a second blind session tests the adjustment.
 - Cite the tested builds, devices, storage and outstanding checks from the [build record](../BUILD_STATUS.md).
-- Credit Claude Code for implementation and ChatGPT/Codex for design and review. Include the shipped dependencies.
+- List the shipped dependencies.

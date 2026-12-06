@@ -18,11 +18,5 @@ local.properties
 /_to_delete/
 /work/
 /private/
-/.claude/*
-!/.claude/agents/
-/.claude/agents/*
-!/.claude/agents/explorer.md
-!/.claude/agents/reviewer.md
-!/.claude/agents/docs-researcher.md
 /design/results/
 /app/android/.kotlin/

@@ -2,7 +2,7 @@
 
 HapticLang turns typed text, navigation instructions and notifications into vibrations. Compose a message, adjust how it feels, then try to read all four fields by touch. The app works offline on Android and iOS.
 
-[Narrated demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) · [Text rhythm screenshot](design/demo/write.png)
+[Full tutorial (video + text)](design/demo/README.md) · [28-second demo](design/demo/HapticLang-demo.mp4) · [PowerPoint](design/submission/HapticLang-SNH-AD-02.pptx) ([PDF](design/submission/HapticLang-SNH-AD-02.pdf)) · [Text rhythm screenshot](design/demo/write.png)
 
 ## Write a rhythm
 
@@ -61,4 +61,4 @@ flutter build ios --release --no-codesign
 
 Run the native integration checks on a selected device with `flutter test integration_test -d <device-id>`. Get the device ID with `flutter devices`. The unsigned iOS compilation checks the device target. Installing on an iPhone requires signing for that phone.
 
-The [build record](BUILD_STATUS.md) tracks outcomes and open hardware checks. The [phone pilot guide](design/PHONE_PILOT.md) gives the procedure for testing comfort, interruptions and recognition. [Claude Code setup](CLAUDE_CODE_SETUP.md) records the project-specific assistant configuration.
+The [build record](BUILD_STATUS.md) tracks outcomes and open hardware checks. The [phone pilot guide](design/PHONE_PILOT.md) gives the procedure for testing comfort, interruptions and recognition.
