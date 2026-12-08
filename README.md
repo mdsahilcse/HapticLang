@@ -34,7 +34,9 @@ adb install -r releases/android/HapticLang.apk
 
 This sideloadable build uses a development signing key. The checksum is in [SHA256SUMS](releases/android/SHA256SUMS).
 
-**iPhone.** The [compiled iPhone app](releases/ios/HapticLang-unsigned-iphone.zip) (version 1.1.0, build 2, iOS 15 or later) is unsigned and shows as HapticLang on the home screen. To install it, open [Runner.xcworkspace](app/ios/Runner.xcworkspace) in Xcode, select the Runner target and choose your Apple development team under Signing & Capabilities. Select your connected iPhone and run. Xcode may ask you to enable Developer Mode or use a bundle identifier available to your team.
+**iPhone.** The [unsigned iPhone build](releases/ios/HapticLang-unsigned-iphone.zip) contains HapticLang 1.1.0 (build 2) for iOS 15 or later. It requires Apple signing before installation. The source was rebuilt on 8 December 2026 with Xcode 27.2. The arm64 archive passed its integrity check, and the same source opened on the iPhone 17 simulator. [Archive checksum](releases/ios/SHA256SUMS)
+
+For personal testing, add your Apple Account in Xcode settings and connect and unlock your iPhone. Open [Runner.xcworkspace](app/ios/Runner.xcworkspace), select the Runner target, enable automatic signing and choose your team under **Signing & Capabilities**. Select your iPhone in Xcode and run. Follow any prompts to trust the Mac or enable Developer Mode.
 
 ## Personalize and measure
 
@@ -61,4 +63,4 @@ flutter build ios --release --no-codesign
 
 Run the native integration checks on a selected device with `flutter test integration_test -d <device-id>`. Get the device ID with `flutter devices`. The unsigned iOS compilation checks the device target. Installing on an iPhone requires signing for that phone.
 
-The [build record](BUILD_STATUS.md) tracks outcomes and open hardware checks. The [phone pilot guide](design/PHONE_PILOT.md) gives the procedure for testing comfort, interruptions and recognition.
+The [phone pilot guide](design/PHONE_PILOT.md) gives the procedure for testing comfort, interruptions and recognition.
