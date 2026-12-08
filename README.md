@@ -36,6 +36,8 @@ This sideloadable build uses a development signing key. The checksum is in [SHA2
 
 **iPhone.** The [unsigned iPhone build](releases/ios/HapticLang-unsigned-iphone.zip) contains HapticLang 1.1.0 (build 2) for iOS 15 or later. It requires Apple signing before installation. The source was rebuilt on 8 December 2026 with Xcode 27.2. The arm64 archive passed its integrity check, and the same source opened on the iPhone 17 simulator. [Archive checksum](releases/ios/SHA256SUMS)
 
+**iPhone IPA.** [HapticLang-1.1.0-unsigned.ipa](releases/ios/HapticLang-1.1.0-unsigned.ipa) packages the same release build as a standard IPA (`Payload/Runner.app`, arm64). Apple only runs signed apps, so sign it while installing: a sideloading tool such as Sideloadly or AltStore signs the IPA with your Apple Account and installs it on a connected iPhone. With a free Apple Account the install lasts 7 days; the iPhone needs Developer Mode turned on (Settings → Privacy & Security). For testers without a Mac, distribute through TestFlight, which needs an Apple Developer Program membership.
+
 For personal testing, add your Apple Account in Xcode settings and connect and unlock your iPhone. Open [Runner.xcworkspace](app/ios/Runner.xcworkspace), select the Runner target, enable automatic signing and choose your team under **Signing & Capabilities**. Select your iPhone in Xcode and run. Follow any prompts to trust the Mac or enable Developer Mode.
 
 ## Personalize and measure
